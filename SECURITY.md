@@ -24,4 +24,4 @@ relevant classes of issue here are:
 Secret material never belongs in this repository. Credentials are resolved at runtime from
 permission-restricted files outside the repo (0600), referenced by environment variables, and only
 non-secret origin metadata is logged. If you find a committed secret, report it through the advisory
-flow rather than opening an issue — assume it is live until rotated.
+flow rather than opening an issue, assume it is live until rotated.
