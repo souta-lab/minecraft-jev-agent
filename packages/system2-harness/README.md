@@ -1,4 +1,4 @@
-# system2-harness — the sealed System2 WHAT boundary (#439)
+# system2-harness: the sealed System2 WHAT boundary (#439)
 
 Status: **Phases B/C/D/E implemented as a workspace package with no production call
 site yet.** Nothing in `packages/buddy-driver/` or `packages/jev-agent/` imports it, so landing this
@@ -82,7 +82,7 @@ the *exposed candidate set* in `grounding.ts`, which carries no ordering at all
 
 Two deliberate, type-level widenings (no semantic or byte-level effect):
 
-1. `SemanticProjection<P = unknown>` — the #438 default of
+1. `SemanticProjection<P = unknown>`, the #438 default of
    `Readonly<Record<string, unknown>>` makes the projection that
    `buildSystem2Projection` returns *unassignable* to `System2Request`. "Plain
    data" is enforced at runtime by `canonicalJson`/`assertPlainData`, which is the
@@ -108,7 +108,7 @@ Both lanes must end up importing ONE copy. The extraction is mechanical because
 the module names and semantics already match:
 
 1. add `"harness-core"` to root `package.json` `workspaces` (a **workspace
-   package**, not a plain relative directory — each harness must be able to
+   package**, not a plain relative directory, each harness must be able to
    resolve it independently and Bun workspaces already hoist `ai`);
 2. move `canonical.ts` + the `Epistemic<T>` block into `harness-core/` with an
    `index.ts` barrel;
@@ -116,7 +116,7 @@ the module names and semantics already match:
    `export * from 'harness-core'` from the local module path so no call site
    changes;
 4. keep `shared-shapes-parity.test.ts` in the *second* package, retargeted at
-   `harness-core` — the golden vectors are what proves the move was a move.
+   `harness-core`, the golden vectors are what proves the move was a move.
 
 Until then, the golden vectors are the contract: if either harness changes a hash
 rule without the other, this test says so by name.
@@ -141,11 +141,11 @@ and `IntentDraft{intentText, desiredPredicates, dependencies?, targetRef?,
 completionSemantics}`.
 
 **Predicate vocabulary (§4).** `acquire | ensure | reach | find | establish |
-interact | preserve | recover`, with role arguments only — **no `x`/`y`/`z`/`at`
+interact | preserve | recover`, with role arguments only, **no `x`/`y`/`z`/`at`
 argument exists anywhere**, so a hallucinated coordinate is not expressible (S8).
 `${x:1}` cannot even be decoded.
 
-**Compiler pipeline (§6) — every stage recorded in diagnostics.**
+**Compiler pipeline (§6), every stage recorded in diagnostics.**
 `strict schema decode → normalize → compile IntentDraft → validate predicate
 kinds → resolve grounded refs → bind target → validate dependency graph →
 validate authority scope → validate semantic epoch → immutable OptionGraphPatch`.
@@ -159,7 +159,7 @@ Boundaries that are structural, not conventional:
   `sourceDraftIndex:-1`) but may never drop, reorder or replace a proposed one.
 * **Truth, not strategy.** An unusable/known-absent ref, an unverified portal, a
   contradictory dependency and an impossible dependency are typed rejections that
-  return evidence — never a rewritten plan.
+  return evidence, never a rewritten plan.
 * **Ambiguity is exposed.** Several verified candidates become
   `TargetBinding{kind:'choice', candidates, selectionAuthority:'jev_pi'}`. Hidden
   nearest-site selection is inexpressible.
@@ -181,7 +181,7 @@ vocabulary reaches the payload.
 **Cache (§17).** `cacheKeyFor` hashes the ENTIRE model-visible request
 (prompt text, projection, wake reason + detail hash, causal identity, versions,
 provider identity, protected intent, stage). There is no maintained field list that
-can drift — the S11 test flips every leaf and asserts the key moves. Hits are
+can drift, the S11 test flips every leaf and asserts the key moves. Hits are
 evidence-visible (`cacheHit`, `cacheSource`, `cachedArtifactId`) and a cached answer
 is re-decoded, re-grounded, re-fenced and re-committed from scratch.
 
@@ -201,7 +201,7 @@ request runs the identical pipeline. `cacheSource:'replay'` keeps the transport
 evidence-visible. `requireCurrentSemanticContract` refuses to replay a corpus
 recorded under a different semantic contract (`SEMANTIC_CONTRACT_CHANGED`).
 
-## §31 — which invariants are executable and how they fail
+## §31: which invariants are executable and how they fail
 
 | # | Invariant | Executable form | Fails when |
 | --- | --- | --- | --- |
@@ -227,14 +227,14 @@ recorded under a different semantic contract (`SEMANTIC_CONTRACT_CHANGED`).
 Three further sections have executable form in the same file, because a prose-only
 guarantee is not a guarantee:
 
-* **§12** — the patch vocabulary is exactly `add|replace|suspend|resume`; no
+* **§12**: the patch vocabulary is exactly `add|replace|suspend|resume`; no
   harness module contains execution-layer vocabulary (`GoalQueue`, `PlannedGoal`,
   `PlanOp`, `enqueue`, …); the compatibility queue is derived, idempotent and
   cannot mutate the graph it came from.
-* **§30** — a self-certifying claim (`safe:true`, `grounded:true`,
+* **§30**: a self-certifying claim (`safe:true`, `grounded:true`,
   `complete:true`, `portalExists:true`) is not even *expressible*: unknown
   authoritative keys are rejected, so a model assertion cannot become a field.
-* **§26** — the horizon caps are asserted (≤8 intents; >8 is refused at decode).
+* **§26**: the horizon caps are asserted (≤8 intents; >8 is refused at decode).
 
 `bun-tests/ai-gateway-transport.test.ts` drives the REAL `generateText` path offline
 through `ai/test`'s mock model: it proves the adapter forwards the harness-rendered
@@ -243,24 +243,24 @@ mode, returns the raw response without interpreting it, and turns an SDK error i
 a typed `provider_unavailable`. That is the one claim the scripted/replay providers
 cannot cover, and it needs no network and no key.
 
-## §32 — regression fixtures
+## §32: regression fixtures
 
 All 25 exist in `bun-tests/f32-fixtures.test.ts` (1–25 in order, plus 5b/5c, 7b,
 8b, 10b, 21b for the sub-cases that the issue's prose implies). The minimum set
-required by this lane's brief — 3, 4, 5/6, 8, 9, 12, 13, 14, 18, 20, 22, 25 — is
+required by this lane's brief, 3, 4, 5/6, 8, 9, 12, 13, 14, 18, 20, 22, 25, is
 covered directly, and fixtures 1, 2, 10, 11, 15, 16, 17, 19, 21, 23, 24 close the
 rest.
 
-## Phase C/D/E — call-site migration mapping (NOT executed here)
+## Phase C/D/E: call-site migration mapping (NOT executed here)
 
 Phase A inventory (verified against `main` at `93030d2`):
 
 | # | Call site | Current role | Phase | Migration |
 | --- | --- | --- | --- | --- |
-| 1 | `packages/buddy-driver/mercury-system2.ts` — `import {generateText, tool}` :56, transports :1412 (json-text) / :1439 (tool-call), `class MercurySystem2` :1727, `.tryRepair` :1921, `SYSTEM_PROMPT` :1458, `isCurrent` staleness :1827/:1924 | **the only current WHAT authority** (`patch`/`replace` via `System2Brain`) | D+E | `MercurySystem2` becomes a thin wiring of `createSystem2Harness({provider: createAiGatewayProvider(...)})`: its `MERCURY_PLAN_SCHEMA`/`SYSTEM_PROMPT`/`MERCURY_INTENT` prose path is replaced by the typed `System2Proposal` contract; `tryRepair` builds one `System2Request` (projection from `plannerModelView` (:2637) + `System2PlanRequest.goalQueueState`/`objective`/`recentOutcomes` + the grounded index) and returns the committed patch. Its `isCurrent`/`StaleMercuryGenerationError` checks collapse into the harness epoch fence (`checkSystem2Currency`) and the HOST CAS commit. **`generateText`/`tool` move out of this file entirely.** |
-| 2 | `packages/buddy-driver/planner-legacy.ts` — `experimental_evaluate` :30, call :3520, `PlannerBrain` :2784, `askLlm` :3498 | legacy WHAT chooser (one grounded plan id from a horizon) | C+D | `askLlm` becomes `harness.propose()` with `wake: PLAN_REPAIR_REQUIRED`/`NO_SEMANTIC_FRONTIER`; `readChoice`'s "chose an id that may not exist" handling is replaced by the compiler's grounded intent validation (today :3046 silently substitutes `fallbackOption` when the chosen id is unknown). Cache/dedupe (:3009) moves behind `System2ProposalCache`. |
-| 3 | `packages/buddy-driver/planner.ts` — `experimental_evaluate` :19, call :605, `PlannerBrain` :272 | second WHAT chooser; the resident default (`resolvePlannerMode` :49 → `'llm'` when `BUDDY_PLANNER` is unset) | C+D | Same as (2): one `System2Request`, `opt_*` ids become `optionId`/`optionInstanceId` from the compiler, and the derived execution queue replaces the horizon list. `planner-legacy` remains reachable only through explicit `deterministic` mode. |
-| 4 | `packages/buddy-driver/advisor.ts` — `experimental_evaluate` :18, call :383, `class Advisor` :274, `.decide` :308 | **shadow/advisory, never authority** | D | Migrate last and keep it non-authoritative: it may consume the harness's typed diagnostics/evidence, but it must not become a second WHAT author. If it cannot be expressed as evidence input, delete it rather than duplicate the question. |
+| 1 | `packages/buddy-driver/mercury-system2.ts`, `import {generateText, tool}` :56, transports :1412 (json-text) / :1439 (tool-call), `class MercurySystem2` :1727, `.tryRepair` :1921, `SYSTEM_PROMPT` :1458, `isCurrent` staleness :1827/:1924 | **the only current WHAT authority** (`patch`/`replace` via `System2Brain`) | D+E | `MercurySystem2` becomes a thin wiring of `createSystem2Harness({provider: createAiGatewayProvider(...)})`: its `MERCURY_PLAN_SCHEMA`/`SYSTEM_PROMPT`/`MERCURY_INTENT` prose path is replaced by the typed `System2Proposal` contract; `tryRepair` builds one `System2Request` (projection from `plannerModelView` (:2637) + `System2PlanRequest.goalQueueState`/`objective`/`recentOutcomes` + the grounded index) and returns the committed patch. Its `isCurrent`/`StaleMercuryGenerationError` checks collapse into the harness epoch fence (`checkSystem2Currency`) and the HOST CAS commit. **`generateText`/`tool` move out of this file entirely.** |
+| 2 | `packages/buddy-driver/planner-legacy.ts`, `experimental_evaluate` :30, call :3520, `PlannerBrain` :2784, `askLlm` :3498 | legacy WHAT chooser (one grounded plan id from a horizon) | C+D | `askLlm` becomes `harness.propose()` with `wake: PLAN_REPAIR_REQUIRED`/`NO_SEMANTIC_FRONTIER`; `readChoice`'s "chose an id that may not exist" handling is replaced by the compiler's grounded intent validation (today :3046 silently substitutes `fallbackOption` when the chosen id is unknown). Cache/dedupe (:3009) moves behind `System2ProposalCache`. |
+| 3 | `packages/buddy-driver/planner.ts`, `experimental_evaluate` :19, call :605, `PlannerBrain` :272 | second WHAT chooser; the resident default (`resolvePlannerMode` :49 → `'llm'` when `BUDDY_PLANNER` is unset) | C+D | Same as (2): one `System2Request`, `opt_*` ids become `optionId`/`optionInstanceId` from the compiler, and the derived execution queue replaces the horizon list. `planner-legacy` remains reachable only through explicit `deterministic` mode. |
+| 4 | `packages/buddy-driver/advisor.ts`, `experimental_evaluate` :18, call :383, `class Advisor` :274, `.decide` :308 | **shadow/advisory, never authority** | D | Migrate last and keep it non-authoritative: it may consume the harness's typed diagnostics/evidence, but it must not become a second WHAT author. If it cannot be expressed as evidence input, delete it rather than duplicate the question. |
 
 Order: **1 → 3 → 2 → 4**. (1) is the only live WHAT authority, so it proves the
 boundary first; (3) is the resident default, so it determines what most runs
@@ -282,7 +282,7 @@ epoch fence is a strict superset and should replace it rather than sit beside it
 | `stateFingerprint` | `projectionHash` |
 | `authorityEpoch` | `system2Epoch` |
 | `requestId` | `decisionId` (derived, deterministic) |
-| — | `missionId`, `worldKey`, `generationId`, `humanIntentRevision` (new) |
+| - | `missionId`, `worldKey`, `generationId`, `humanIntentRevision` (new) |
 | `optionTemplateId` | covered by the compiled `optionId` |
 | (unordered reason list) | field **priority** order (`system2_epoch_advanced` first) |
 | `actionInFlight` | **not** semantic staleness: belongs to the HOST actuation lease |
@@ -291,7 +291,7 @@ Two semantic authorities for the same question is exactly the design smell
 `AGENTS.md` §8 names, so the migration must delete `decideSystem2Apply` in the same
 step that wires the harness.
 
-## Phase F — legacy WHAT fallback staging map (report only, NOT executed)
+## Phase F: legacy WHAT fallback staging map (report only, NOT executed)
 
 Per `packages/buddy-driver/AGENTS.md` §2/§3 the deterministic ladder may not silently author
 WHAT. Today it can, in these exact places:
@@ -300,9 +300,9 @@ WHAT. Today it can, in these exact places:
 | --- | --- | --- | --- |
 | F1 | `planner-legacy.ts:2949` `ladderFloorGoals(...)` (definition :1864) on `reason === 'queue_empty'` → `floorOption{id:'ladder_'+rungId}` → `finishPlan(..., true)` | when the queue empties, deterministic code authors the next objective, i.e. it answers "what should hold next?" | `CODE_FALLBACK{fallbackAuthority:'legacy_code', system2AnswerPresent:false, architectureException:'#424'}` per occurrence |
 | F2 | `planner-legacy.ts:2884` `fallbackOption = options[0] ?? FRONT_FALLBACK` (comment :2013 "Option 0 is always the ladder front (fallback)"; `FRONT_FALLBACK` :2147) | the ladder front is the implicit default plan whenever model output is unavailable or unusable | same |
-| F3 | `planner-legacy.ts:2926` `deterministicOption = stalledOption ?? fallbackOption`, consumed at :3009 (`cached plan` whose id vanished), :3046 (model chose an unknown id), :2988 (`mode === 'deterministic'`) | three separate silent substitutions of a deterministic plan for a model decision; :3046 is the sharpest — a *successful* model call whose chosen id is stale silently becomes the ladder front | same for :3009/:3046; :2988 is an explicit mode and only needs the `DETERMINISTIC_BASELINE` run label |
+| F3 | `planner-legacy.ts:2926` `deterministicOption = stalledOption ?? fallbackOption`, consumed at :3009 (`cached plan` whose id vanished), :3046 (model chose an unknown id), :2988 (`mode === 'deterministic'`) | three separate silent substitutions of a deterministic plan for a model decision; :3046 is the sharpest, a *successful* model call whose chosen id is stale silently becomes the ladder front | same for :3009/:3046; :2988 is an explicit mode and only needs the `DETERMINISTIC_BASELINE` run label |
 | F4 | `planner-legacy.ts:81-85` `resolvePlannerMode()` defaults to `'deterministic'` when `BUDDY_PLANNER` is unset and accepts any value as deterministic | **a second, divergent default**: `planner.ts:49-58` makes model authority the default and THROWS on an invalid value, while `LegacyPlannerBrain` silently defaults to deterministic. Any construction path that omits `mode` therefore seizes semantic authority without being labelled `DETERMINISTIC_BASELINE`. | this is the first thing Phase F should fix: one `resolvePlannerMode`, fail-closed, explicit `DETERMINISTIC_BASELINE` labelling |
-| F5 | `planner-legacy.ts:2945` `fatalModel('planner-mercury', 'mercury returned no repair')` | already fail-closed: a null repair fails loud instead of laddering | none — this is the pattern the rest should follow |
+| F5 | `planner-legacy.ts:2945` `fatalModel('planner-mercury', 'mercury returned no repair')` | already fail-closed: a null repair fails loud instead of laddering | none, this is the pattern the rest should follow |
 
 Phase F therefore has two separable steps: **(F4) make the deterministic default
 explicit and single-sourced**, then **(F1–F3) replace each implicit substitution

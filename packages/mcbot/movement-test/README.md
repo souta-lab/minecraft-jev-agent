@@ -1,8 +1,8 @@
-# movement-test — bare-Mineflayer movement / rubber-band A/B/C harness
+# movement-test: bare-Mineflayer movement / rubber-band A/B/C harness
 
 Minimal, **bare** Mineflayer reproduction harness for the rubber-banded movement
 observed on the local Leaf **26.1.2** server (protocol **775**, `127.0.0.1:25565`).
-No jev-agent, no pathfinder, no extra plugins — only `mineflayer` + its built-in plugins.
+No jev-agent, no pathfinder, no extra plugins, only `mineflayer` + its built-in plugins.
 
 The question this answers:
 
@@ -14,7 +14,7 @@ The question this answers:
 jev-agent is innocent), **but none of the PRs the task guessed do**. The only
 upstream change that measurably removes the correction loop is
 **PrismarineJS/mineflayer PR #4063** (`feat/vanilla-movement-packets`,
-head `fc480ee8c456de87ce77769b31ba8bcf88703043`) — it breaks the loop in the matched
+head `fc480ee8c456de87ce77769b31ba8bcf88703043`), it breaks the loop in the matched
 test (21 → 5) and roughly halves the forcing rate elsewhere, though it does not remove
 the underlying client-side collision push. See [Conclusion](#8-conclusion).
 
@@ -65,7 +65,7 @@ directions) and `logs/<variant>-<tag>-<ts>.summary.json`.
 
 ### Probe procedure (as required)
 
-1. `mineflayer.createBot({ host:'127.0.0.1', port:25565, username, auth:'offline' })` — **no pathfinder, no plugins**
+1. `mineflayer.createBot({ host:'127.0.0.1', port:25565, username, auth:'offline' })`, **no pathfinder, no plugins**
 2. join, **stand still 10 s** (`--stand-seconds`)
 3. scan 8 compass directions for the longest flat, step-free run and face the best one
    (`--terrain flat|drop|auto`; `drop` deliberately aims at a ledge, ≤5 blocks)
@@ -87,13 +87,13 @@ The serverbound 26.1 protocol has no `player_auth_input` packet (Java uses
 
 ### Correction classification
 
-* `correction` — S→C `position` whose target differs from the bot's **last sent**
+* `correction`: S→C `position` whose target differs from the bot's **last sent**
   position by **> 0.5 blocks** (the task's definition). Reported as `corrections` / `maxDelta`.
-* `forcedReposition` — *any* S→C `position` after the initial spawn placement,
+* `forcedReposition`: *any* S→C `position` after the initial spawn placement,
   during the measurement window. Reported as `forcedRepositions`.
-* `selfPin` — a forced reposition whose target is where the client already is
+* `selfPin`: a forced reposition whose target is where the client already is
   (`dClientAtReceive < 0.5`). This is the failure mode that the 0.5-block rule misses.
-* `rubberband` — `corrections > 0` **OR** `forcedRepositions ≥ 2` **OR** the walk
+* `rubberband`: `corrections > 0` **OR** `forcedRepositions ≥ 2` **OR** the walk
   stalls short of its target while the server forces positions.
 
 > In the reproduced failure the server re-sends the client's **own** position every
@@ -108,7 +108,7 @@ The Leaf server respawns each player at their **saved logout position**.
 * `AI_Bot` inherits the position left by the jev-agent demo and, after the first
   drop run, respawns at the bottom of a small **2-block pit at `(3.305, 64.0, -67.698)`**.
   Reconnecting at the same spot makes the pit/wall-contact test **reproducible**
-  (successive runs of different variants start from the same coordinates — verified
+  (successive runs of different variants start from the same coordinates, verified
   in the `walker_spawn` log records, e.g. A and G both started at
   `3.305,64.0,-67.698` for matched trials).
 * The world-spawn region (fresh offline usernames, `spawnRadius` spread) is open
@@ -120,17 +120,17 @@ World is freshly generated, peaceful, `spawn-protection=0`; no terrain was modif
 
 | Variant | Contents | Source | State | Head SHA |
 |---|---|---|---|---|
-| **A** | unmodified published `mineflayer` | package registry | 4.39.0 | — |
+| **A** | unmodified published `mineflayer` | package registry | 4.39.0 | - |
 | **B** | A + PR **#4107** (answer pings/teleports at next tick, arrival order) | `PrismarineJS/mineflayer` | **OPEN** | `4ac7233799487bc7b105bb8504dd50e04dd9306b` |
 | **C** | B + PR **#4128** (serverbound `tick_end` each tick; `lastSent.time` after forced move) | idem | **OPEN** | `5152c76759841d8e10605e01c3864a707c5bb53b` |
 | **D** | PR **#4125** (`accept_teleportation` carries x/y/z/yaw/pitch on 26.3) | idem | **OPEN** | `93c8c160bd243716e75caad558f9492c5bc4e9be` |
 | **E** | A + PR **#4108** (a teleport leaves the standing flag alone) | idem | **OPEN** | `4f31b3e149a462651e5744497f0d81a6d31990d6` |
-| **F** | B + #4128 + #4108 (full guessed stack) | idem | — | B/C/E SHAs above |
+| **F** | B + #4128 + #4108 (full guessed stack) | idem | - | B/C/E SHAs above |
 | **G** | PR **#4063** (send the vanilla movement input packets; tick_end; hasHorizontalCollision; teleport reply) | idem | **OPEN** | `fc480ee8c456de87ce77769b31ba8bcf88703043` |
 
 **D is skipped, and PR #4125 does not apply.** Our server is Leaf **26.1.2 /
 protocol 775**; `minecraft-data@3.116.0` declares
-`play.toServer.packet_teleport_confirm = { teleportId: varint }` for 26.1 — the
+`play.toServer.packet_teleport_confirm = { teleportId: varint }` for 26.1, the
 x/y/z/yaw/pitch fields #4125 adds only exist from 26.3 / protocol 777. Nothing to test.
 
 Related PRs found while verifying:
@@ -138,7 +138,7 @@ Related PRs found while verifying:
 | PR | Title | State | Head SHA | Note |
 |---|---|---|---|---|
 | **#4063** | physics: send the movement input packets the vanilla client sends | OPEN | `fc480ee8…` | **the fix** (§6) |
-| #3947 | Send horizontal collision state in movement packets | CLOSED 2026-07-20 | `2ab709b6…` | based on mineflayer 4.37.1 — **does not support 26.1**, cannot connect |
+| #3947 | Send horizontal collision state in movement packets | CLOSED 2026-07-20 | `2ab709b6…` | based on mineflayer 4.37.1, **does not support 26.1**, cannot connect |
 | #4108 | physics: a teleport leaves the standing flag alone | OPEN | `4f31b3e1…` | tested as E; does not fix |
 | #4099 | write no movement packets outside play | MERGED 2026-09-17 | `37ac6d99…` | not this scenario |
 | `minecraft-data` #1304 | add `clientTickEndPacket` flag | OPEN | `ebd0242e…` | 3.116.0 already has `sendsClientTickEndPacket`; applied locally for C only |
@@ -149,7 +149,7 @@ into **variant C's own** `node_modules` (exactly equivalent to #1304; the wire
 
 ## 5. Results
 
-### 5a. Canonical runs — stand 10 s, walk 6 s, ledge/pit start
+### 5a. Canonical runs: stand 10 s, walk 6 s, ledge/pit start
 
 Same start (pit bottom), ≥2 runs each; the final run below.
 
@@ -164,7 +164,7 @@ Same start (pit bottom), ≥2 runs each; the final run below.
 
 Repeats agree: A = 21,21,21,21; B = 16,16; C = 16,16; E = 19,20,20; F = 18,19; G = 5,5,5,5.
 All variants print `VERDICT: rubberband=yes corrections=0 maxDelta=0.0` because the
-server pins the client to its **own** position (see §4 note) — the differentiator is
+server pins the client to its **own** position (see §4 note), the differentiator is
 `forcedRepositions` (A 21 endless vs G 5 transient).
 
 ### 5b. Open-ground runs (fresh username, clear straight path)
@@ -196,13 +196,13 @@ Terrain contact is the trigger, so the outcome tracks geometry, not the variant:
 
 Walk outcome is dominated by whether the auto-chosen direction ends in a wall/pit,
 for **both** variants. Where A loops every ~52 ms (A-slope1: 19 teleports,
-`dLast=0.005` constant), G loops every ~92 ms (G-slope2: 13 teleports) — G halves
+`dLast=0.005` constant), G loops every ~92 ms (G-slope2: 13 teleports), G halves
 the forcing rate but does **not** remove it on deeper terrain. Neither variant can
 leave a pit: the probe has no jump/climb logic (out of scope for a bare movement test).
 
 ## 6. Raw packet evidence
 
-### A — stock mineflayer: the server re-teleports **every tick** while the bot pushes into the pit
+### A: stock mineflayer: the server re-teleports **every tick** while the bot pushes into the pit
 
 `logs/A-final-…jsonl`, walk phase (1 s window), ids 8→13, forever (21 total):
 
@@ -227,7 +227,7 @@ Full A-final teleport list: `tpId 2..22`, t=12389→13639, `dLast` constant `0.0
 standing in the pit, so its physics keeps nudging forward 0.009, the server keeps
 setting it back, and the loop never settles.
 
-### G — PR #4063: same window, same start, no correction
+### G: PR #4063: same window, same start, no correction
 
 ```
 C2S tick_end
@@ -239,7 +239,7 @@ C2S tick_end
 ```
 
 G's teleports: `tpId 2..5` during the initial descent (dLast 0.136→0.002) plus one
-`tpId 6` right after the walk stops, then **nothing** — the client settles at the
+`tpId 6` right after the walk stops, then **nothing**, the client settles at the
 server position. `tick_end` is sent every physics tick (≈20/s).
 
 ### `tick_end` was never sent by stock Mineflayer
@@ -255,7 +255,7 @@ and the server agree. The symptom is the *repeated forcing*, not a permanent off
 ## 7. Root cause + attribution
 
 The correction loop is a **movement-packet bookkeeping** bug in Mineflayer, triggered
-by terrain contact (wall / ledge / pit) — not the teleport reply *timing* of #4107 nor
+by terrain contact (wall / ledge / pit), not the teleport reply *timing* of #4107 nor
 the missing `tick_end` of #4128.
 
 G's improvement was bisected by one-line ablations of PR #4063's changes
@@ -287,7 +287,7 @@ Mechanism:
 * **Is our jev-agent innocent?** **Yes.** Bare Mineflayer (no pathfinder, no agent
   code) reproduces repeated server position forcing on the same server; the
   corrections come from Mineflayer's own movement-packet emission, not from jev-agent.
-* **Is it Mineflayer/protocol-layer?** **Yes** — Mineflayer 4.39.0 (a) answers a
+* **Is it Mineflayer/protocol-layer?** **Yes**: Mineflayer 4.39.0 (a) answers a
   clientbound teleport with `sendPacketPositionAndLook`, which records the server's
   target as its own last-sent position, and (b) sends a movement packet for
   sub-threshold jitter (exact inequality instead of vanilla's `2e-4`). While the bot
@@ -340,7 +340,7 @@ planner/agent should still treat "pressed against terrain" as a state to recover
 
 ---
 
-## 9. Vertical movement (M1 blocker): pit escape / step climb — diagnosis + fix
+## 9. Vertical movement (M1 blocker): pit escape / step climb: diagnosis + fix
 
 The M1 blocker was *not* "jump does not reach the server". A pure jump on flat ground
 rises the full `1.2522` blocks on **both** stock 4.39.0 (A) and PR #4063 (G), and the
@@ -385,10 +385,10 @@ from the obstacle → accepted (`forcedRepositions=1`); forcing the client's
 own collision validation, not the flag). `tick_end` is irrelevant here (A has zero
 `tick_end` and still climbs/escapes).
 
-### 9.2 Fix — `vertical.mjs` `navigateTo()` (harness-level actuator recipe)
+### 9.2 Fix: `vertical.mjs` `navigateTo()` (harness-level actuator recipe)
 
 File: `movement-test/vertical.mjs` (new). Core change vs `probe.mjs` (which had **no**
-jump logic at all — that alone explains "the probe cannot leave a pit"):
+jump logic at all, that alone explains "the probe cannot leave a pit"):
 
 1. `scanAhead(c, ux, uz)` scans 0.8…2.8 blocks along the travel direction for the first
    column whose surface is `1..2` above the current feet level.
@@ -473,7 +473,7 @@ bun vertical.mjs --variant G --mode digpit --username AI_D3 --depth 2 --bench
 Notes: use a fresh username per run so the offline server does not respawn the bot at a
 previous (possibly stuck) position; `AI_Bot`/`AI_Stone` are owned by the concurrent
 jev-agent M1 run. Do not dig where `--depth` reports `water` (the hole floods and the
-measurement becomes a swim test) — `digpit` now aborts in that case.
+measurement becomes a swim test), `digpit` now aborts in that case.
 
 ### 9.5 Recommendation for the agent (movement-only, `canDig=false`)
 
