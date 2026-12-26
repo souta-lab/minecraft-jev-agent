@@ -43,7 +43,7 @@ These files still live at `src/` root. The owner column is the canonical
 target; moving each requires its consumers to reach it through typed ports or
 to accept the edge as transitional.
 
-- **App/composition shell** — `controller.ts`, `index.ts`,
+- **App/composition shell**: `controller.ts`, `index.ts`,
   `controller-shared.ts`, `jev.ts` (facade), plus the extracted controller
   planes (`system2-plane.ts`, `candidate-diagnostics.ts`,
   `decision-epochs.ts`, `threat-observers.ts`, `goal-queue-plane.ts`,
@@ -55,12 +55,12 @@ to accept the edge as transitional.
   burned down in the V4.1.2 selector/planner removal; the `legacy/` boundary
   rules in `test-package-boundaries.mts` remain as anti-reintroduction
   guards.
-- **Minecraft mechanical substrate** (backend impl not yet behind ports —
+- **Minecraft mechanical substrate** (backend impl not yet behind ports -
   `executor.ts`, `state.ts`, `candidates.ts`, `containerAccess.ts`,
   `craftWindow.ts`, `worldMemory.ts`, `positionFactCache.ts`). Target:
   `minecraft/` once callers cross ports; today they are the transitional
   mechanical layer the legacy plane still consumes directly.
-- **Legacy decision/goal plane** (transitional; retires as V4 slices land) —
+- **Legacy decision/goal plane** (transitional; retires as V4 slices land) -
   `goalQueue.ts`, `optionSpec.ts`, `goalSuccess.ts`,
   `predicateGoal.ts`, `protectedGoals.ts`, `causal.ts`, `scheduler.ts`,
   `decisionlog.ts`, `gating.ts`, `policy.ts`, `abandonPolicy.ts`,
@@ -71,10 +71,10 @@ to accept the edge as transitional.
   `shadowMetrics.ts`, `skillCommitment.ts`, `skillCandidate.ts`,
   `actionPostcondition.ts`, `actuationPort.ts`, `placementGuard.ts`,
   `routePlaceDeclaration.ts`, `reachability.ts`. Deletion condition: the V4.1.2
-  migration phases in `AGENTS.md` §8 — each family retires when its Transition
+  migration phases in `AGENTS.md` §8, each family retires when its Transition
   slice is proven and cut over.
 - **Mechanics features** (real feature cohesion; targets `navigation/`,
-  `mining/`, `survival/`, `crafting/`/`inventory/`) — movement/vertical:
+  `mining/`, `survival/`, `crafting/`/`inventory/`), movement/vertical:
   `walkSkill.ts`, `bridgeRoute.ts`, `locomotion.ts`, `hopPolicy.ts`,
   `levelScan.ts`, `pillar*.ts`, `descendPlan.ts`, `descentScaffold.ts`,
   `stepLanding.ts`, `verticalPlan.ts`, `wallEntry.ts`, `zeroProgressRoute.ts`,
@@ -87,18 +87,18 @@ to accept the edge as transitional.
 Constraint on the last two groups: canonical feature packages must not
 reference backend types (`Bot`, `this.bot`, `mineflayer`). Files whose
 public surface still carries backend types cannot move until Phase-4 port
-tightening lands — that is the blocker, not the filename.
+tightening lands, that is the blocker, not the filename.
 
 ## 3. Mechanically enforced boundaries
 
-- `packages/jev-agent/test-package-boundaries.mts` — static import-direction guard:
+- `packages/jev-agent/test-package-boundaries.mts`: static import-direction guard:
   `reach → {minecraft, legacy}` forbidden; `vtr → {reach, minecraft, legacy,
   system2, jev, flat}` forbidden; `minecraft → legacy`, `legacy → minecraft`,
   `system2 → {minecraft, legacy}`, `jev → {minecraft, legacy}` forbidden;
   raw Mineflayer/`Bot`/`this.bot` allowed only in `minecraft/` and the flat
   allowlist (type-only `Bot` tolerated inside quarantined `legacy/` Host
   interfaces while they narrow).
-- `packages/jev-agent/test-vtr-reach-production.mts` — authority seams:
+- `packages/jev-agent/test-vtr-reach-production.mts`: authority seams:
   `KernelReachAuthority` required by construction; one mutation path
   (kernel `issueStepEffect` → adapter `dispatch`); one terminal path
   (kernel `terminalize`); SUCCESS only through kernel `VERIFY_SUCCESS` on
@@ -110,13 +110,13 @@ tightening lands — that is the blocker, not the filename.
 Permanently locked V4.1.2 areas (`PERMANENT ARCHITECTURE LOCK`, root
 `AGENTS.md`; checkpoint `092a5b38`): kernel authority path, contract/commit
 admission, VERIFY_SUCCESS semantics, transition controller ownership,
-lease/generation fencing. **No evidence ever opens them** — defects here are
+lease/generation fencing. **No evidence ever opens them**: defects here are
 fixed only inside existing ownership semantics or recorded as permanent known
 limitations. There is no successor architecture; do not propose one.
 
 ## 4. Remaining structural work (ordered)
 
-1. Phase 4 — inside correct packages: narrow `ReachPlaneHost` (currently
+1. Phase 4, inside correct packages: narrow `ReachPlaneHost` (currently
    ~60 members; every member must justify itself), drop dead delegates whose
    callers are gone, migrate `Object.create(JevController.prototype)` fixtures
    (13 files) toward explicit adapters, reduce accidental exports.

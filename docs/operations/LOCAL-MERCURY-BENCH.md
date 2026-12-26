@@ -1,4 +1,4 @@
-# LOCAL-MERCURY-BENCH — measured local model results for Mercury System 2
+# LOCAL-MERCURY-BENCH: measured local model results for Mercury System 2
 
 Evidence only. Every number below was produced on this machine on 2026-09-21 with the
 patched `task/mercury-local-transport` code path (`BUDDY_MERCURY_BASE_URL` +
@@ -52,10 +52,10 @@ was logged; `ms` = wall time of `tryRepair()` including retries.
   collect raw_iron -> smelt iron_ingot`; simple: `craft stone_pickaxe` (targets the real
   blocker); hard: `collect coal -> place furnace -> smelt iron_ingot`, accepted on attempt 2.
 - Qwen3.5-4B, hard: `collect coal -> craft furnace -> place furnace -> smelt charcoal x64`
-  — validation passes but `smelt charcoal x64` is not a sensible fuel step. simple:
+ , validation passes but `smelt charcoal x64` is not a sensible fuel step. simple:
   `craft wooden_pickaxe`. post_death: `collect raw_iron -> smelt iron_ingot`, i.e. the fuel
   and station steps are missing.
-- Qwen3.5-2B, simple: `continue` with `collect cobblestone x1` / `collect raw_iron x1` —
+- Qwen3.5-2B, simple: `continue` with `collect cobblestone x1` / `collect raw_iron x1` -
   neither addresses the missing pickaxe. hard: `place furnace x1` only. post_death:
   `complete` with an empty goal list, which requests completion of an Option that has no
   work behind it.
@@ -68,7 +68,7 @@ was logged; `ms` = wall time of `tryRepair()` including retries.
 - Qwen3.5-2B is the fastest but its plans are semantically wrong even though they pass the
   schema and capability validation, so validation alone cannot select it.
 - Bonsai 2 27B is the only model that produced correct plans on the first attempt in every
-  run, at roughly 10x the latency — acceptable for an exception-only planner, but it needs
+  run, at roughly 10x the latency, acceptable for an exception-only planner, but it needs
   the PrismML fork binaries.
 
 ## Recommendation
@@ -95,17 +95,17 @@ bun packages/buddy-driver/agent-runner.mts
 
 Two repo files carry the setup so it survives on another machine:
 
-- `ops/deploy/mercury-local-9b.service` — systemd **user** unit that serves
+- `ops/deploy/mercury-local-9b.service`: systemd **user** unit that serves
   `/data/models/Qwen3.5-9B-UD-Q4_K_XL.gguf` as alias `qwen3.5-9b-local` on
   `127.0.0.1:8081` (`--ctx-size 16384 --jinja --temp 0`, `Restart=on-failure`).
   Install with
   `cp ops/deploy/mercury-local-9b.service ~/.config/systemd/user/ && systemctl --user daemon-reload`.
   Start it only when needed with `systemctl --user start mercury-local-9b`; leave the unit disabled so login does not auto-start it.
-- `tools/mercury-local-preflight.mjs` — proves the endpoint is usable:
+- `tools/mercury-local-preflight.mjs`: proves the endpoint is usable:
   `GET /models` lists the alias, then one `POST /chat/completions` with
   `chat_template_kwargs { enable_thinking: false }` returns a JSON object. Non-zero
   exit means "do not start the resident against this endpoint".
-- `tools/start-local-mercury.sh` — starts the unit if the endpoint is down, runs the
+- `tools/start-local-mercury.sh`: starts the unit if the endpoint is down, runs the
   preflight, then execs the resident with
   `BUDDY_MERCURY_BASE_URL` / `BUDDY_MERCURY_MODEL` / `BUDDY_MERCURY_LOCAL_NO_THINK=1` /
   `BUDDY_SYSTEM2_TIMEOUT_MS=240000` / `BUDDY_POLICY=fallback` /

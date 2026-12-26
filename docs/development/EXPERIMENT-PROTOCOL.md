@@ -1,14 +1,14 @@
-# EXPERIMENT-PROTOCOL.md — bounded improvement under a permanently locked architecture
+# EXPERIMENT-PROTOCOL.md: bounded improvement under a permanently locked architecture
 
 Purpose: let a substantially weaker worker improve this repository through
 **bounded experiments** without reopening architecture questions. The V4.1.2
 constitution (root `AGENTS.md`, `PERMANENT ARCHITECTURE LOCK`) is permanently
-locked — not frozen-pending-anything — and can never be reopened, replaced, or
+locked, not frozen-pending-anything, and can never be reopened, replaced, or
 redesigned in this repository; this document is the only contract a
 worker needs to change product code safely.
 
 If a change cannot be expressed as an experiment under this protocol, it is not
-a bounded improvement — stop and escalate (§7).
+a bounded improvement, stop and escalate (§7).
 
 ## 1. The loop
 
@@ -26,7 +26,7 @@ pick a scenario from §4
 One experiment = one hypothesis = one scenario family. Do not batch unrelated
 changes into one candidate; the comparator cannot attribute them.
 
-## 2. Frozen zones — never touched by a bounded experiment
+## 2. Frozen zones: never touched by a bounded experiment
 
 A diff that modifies any of these forces `verdict=ESCALATE` in the result
 record (`frozenZoneTouched=true`); the experiment is not allowed to land:
@@ -45,15 +45,15 @@ record (`frozenZoneTouched=true`); the experiment is not allowed to land:
 The mechanical check is human judgment today: `git diff --stat` against the
 table. When in doubt, treat the path as frozen.
 
-## 3. Open zones — what a bounded experiment may change
+## 3. Open zones: what a bounded experiment may change
 
 | Zone | Examples of allowed work |
 |---|---|
-| Mechanical substrate internals (`executor.ts`, `state.ts`, `candidates.ts` internals) | better reachability, memory dedup, geometry fixes — same observable contract |
+| Mechanical substrate internals (`executor.ts`, `state.ts`, `candidates.ts` internals) | better reachability, memory dedup, geometry fixes, same observable contract |
 | Candidate ranking inside the *grounded* set | ordering heuristics; never adding/removing grounding |
 | Controller in-contract tactics (`controller.ts` tick mechanics) | local recovery inside the committed contract |
 | Jev prompts/projection *content* within registered heads | rewording, repacking; never a new head or new authority |
-| `planner-ladder.ts` mechanics | rung predicates/goals data, deterministic helpers — the ladder is a baseline fixture, not production semantic authority |
+| `planner-ladder.ts` mechanics | rung predicates/goals data, deterministic helpers, the ladder is a baseline fixture, not production semantic authority |
 | `mercury-system2.ts` internals | repair quality, backoff, payload shaping |
 | Tests, tools, docs | always open |
 
@@ -102,7 +102,7 @@ Comparator rules (against the same scenario's record at `baseSha`):
   a previously-PASS scenario without an explained infra cause, or the
   hypothesis requires an interface not listed in §3.
 
-Metrics are compared on the same SHA basis only — never compare a candidate
+Metrics are compared on the same SHA basis only, never compare a candidate
 record against a stale base.
 
 ## 6. Failure taxonomy

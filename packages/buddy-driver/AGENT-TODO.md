@@ -1,4 +1,4 @@
-# AGENT-TODO — CURRENT ENTRYPOINT ONLY
+# AGENT-TODO: CURRENT ENTRYPOINT ONLY
 
 This file is intentionally small.
 

@@ -1,4 +1,4 @@
-# RESIDENT MODE — 正典要件ファイル
+# RESIDENT MODE: 正典要件ファイル
 
 > このファイルが「常駐化（resident + hot-reload）」の唯一の正典。
 > 設計レビュー全文（Oracle, 8項目）: `/home/s0u7a/.local/share/opencode/tool-output/tool_0afd7bb91001IGYUxrqG6rKUNb`
@@ -265,7 +265,7 @@ wedge検出 → ctx.requestFreeze(reason) → cancelCurrent → settle（≤3s�
 | 旧世代がGCされない | ホストは世代オブジェクトを長期配列に保持しない（`WeakRef`＋`FinalizationRegistry` で検証） |
 | mode切替で policy 不整合 | フルリロードで対応（§6） |
 
-## 9. 検証（証拠必須 — これが通るまで「常駐化完了」と言わない）
+## 9. 検証（証拠必須: これが通るまで「常駐化完了」と言わない）
 1. **再接続0回で目標を連続5回**処理し、その間 (a) 在庫/位置が保持され続ける、(b) listener数・タイマー数・ヒープが単調増加しない、(c) 1回は**意図的にwedgeを起こして**凍結→修正→hot-reload→再開が成立する。→ 一次ログを引用。
 2. **編集→実挙動変化の秒数**を計測（例: build/import/swap 合計 <2s、再接続0回）。
 3. 素朴な `?v=hash` 単体importを使っていない（使うならグラフ全体が同一世代URLに解決されることを証明）。
@@ -292,7 +292,7 @@ wedge検出 → ctx.requestFreeze(reason) → cancelCurrent → settle（≤3s�
 
 ---
 
-## 12. 運用ノート（実測で踏んだ罠 — 常駐化でも必ず再発する）
+## 12. 運用ノート（実測で踏んだ罠: 常駐化でも必ず再発する）
 - **デタッチ起動**: `cd <dir> && setsid nohup bun x.cjs </dev/null > x.log 2>&1 &`
   これをしないと bash ツールが子プロセスを待ち続けてタイムアウトし、シェル終了時に bot も落ちる。
 - **`pkill -f "buddy.cjs"` 自爆**: `pkill -f` は自分のコマンドラインにもマッチし得るため、実行シェルごと殺してツールがハングする。
@@ -320,7 +320,7 @@ wedge検出 → ctx.requestFreeze(reason) → cancelCurrent → settle（≤3s�
 
 ---
 
-## 13-0. 優先順位（2026-09-18 外部レビュー改訂 — §13 を SUPERSEDE）
+## 13-0. 優先順位（2026-09-18 外部レビュー改訂: §13 を SUPERSEDE）
 
 > この節は §13（LLM誘導プランナを先に）を **supersede** する。LLM プランナ（Jev shadow → authority）は **P5**。それまでは決定論フォールバックを維持し、常駐の原子性を先に証明する。上位段の gate を満たすまで次に進まない。
 >
@@ -382,7 +382,7 @@ wedge検出 → ctx.requestFreeze(reason) → cancelCurrent → settle（≤3s�
 
 ---
 
-## 14. ★本命設計: Grounded Options（Jev = π + β）— Issue #11（#10を置換）
+## 14. ★本命設計: Grounded Options（Jev = π + β）- Issue #11（#10を置換）
 
 ユーザー判断: **これを将来の正式設計とする**（#10の5値controlヘッドは破棄）。
 

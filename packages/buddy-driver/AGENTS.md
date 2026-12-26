@@ -1,4 +1,4 @@
-# AGENTS.md — buddy-driver scoped rules
+# AGENTS.md: buddy-driver scoped rules
 
 This file contains only durable rules for work under `packages/buddy-driver/`.
 

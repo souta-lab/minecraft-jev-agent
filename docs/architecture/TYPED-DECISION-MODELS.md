@@ -61,9 +61,9 @@ Primary references checked for this document:
 
 At the interface level, one System One-style request contains:
 
-1. **state** — the shared content/context the questions refer to;
-2. **questions** — a non-empty map of named, typed questions;
-3. **model** — the concrete model identifier.
+1. **state**: the shared content/context the questions refer to;
+2. **questions**: a non-empty map of named, typed questions;
+3. **model**: the concrete model identifier.
 
 The response returns answers keyed by the same question names, plus model/usage metadata.
 
@@ -185,10 +185,10 @@ A Choice can legally select the wrong offered candidate. A Noul probability can 
 
 Therefore separate:
 
-- **type/schema validity** — structurally admissible output;
-- **semantic accuracy** — whether the judgment is right;
-- **calibration** — whether stated probabilities/confidence correspond to observed success frequencies;
-- **application safety** — whether surrounding code/Kernel/VERIFY prevents a wrong judgment from becoming an invalid effect or false fact.
+- **type/schema validity**: structurally admissible output;
+- **semantic accuracy**: whether the judgment is right;
+- **calibration**: whether stated probabilities/confidence correspond to observed success frequencies;
+- **application safety**: whether surrounding code/Kernel/VERIFY prevents a wrong judgment from becoming an invalid effect or false fact.
 
 Minecraft must rely on all four layers, not marketing shorthand such as “zero hallucinations.”
 
@@ -212,11 +212,11 @@ For every new model, measure:
 
 Never collapse these into one string such as `jev`:
 
-1. **Architectural responsibility** — Typed Decision Plane.
-2. **Model/interface class** — System One / typed decision model.
-3. **Concrete model** — TypeSafe Jev, Liquid d1, future model X.
-4. **Provider/backend** — TypeSafe, Liquid, gateway, self-hosted service, etc.
-5. **Transport/profile** — base URL, API dialect/version, secret resolver, model id, timeout, retries, error mapping, response normalization.
+1. **Architectural responsibility**: Typed Decision Plane.
+2. **Model/interface class**: System One / typed decision model.
+3. **Concrete model**: TypeSafe Jev, Liquid d1, future model X.
+4. **Provider/backend**: TypeSafe, Liquid, gateway, self-hosted service, etc.
+5. **Transport/profile**: base URL, API dialect/version, secret resolver, model id, timeout, retries, error mapping, response normalization.
 
 A useful provenance record should be able to answer independently:
 
@@ -232,7 +232,7 @@ which exact model id/version did the provider report?
 
 “TypeSafe-compatible” is too vague unless the level is named.
 
-### Level 1 — wire/schema compatibility
+### Level 1: wire/schema compatibility
 
 Can the client and server exchange the request/response at all?
 
@@ -245,7 +245,7 @@ Examples:
 
 Necessary, not sufficient.
 
-### Level 2 — primitive semantic compatibility
+### Level 2: primitive semantic compatibility
 
 Do Noul/Choice/Score mean the same thing to our normalized adapter?
 
@@ -258,7 +258,7 @@ Must prove at least:
 - missing/malformed answers fail closed;
 - mixed question batching preserves name-to-answer identity.
 
-### Level 3 — behavioral/calibration compatibility
+### Level 3: behavioral/calibration compatibility
 
 Does the model behave well enough for the same application policy?
 
@@ -273,7 +273,7 @@ Questions include:
 
 A Level-2-compatible model may still require different thresholds or may be unsuitable for production.
 
-### Level 4 — operational compatibility
+### Level 4: operational compatibility
 
 Can it safely survive long-running production use?
 
@@ -335,8 +335,8 @@ For this project, d1 is treated as a **separate concrete decision model** made b
 
 Our live Liquid account discovery on 2026-10-05 returned exact model ids:
 
-- `d1` — metadata reported text + image modalities;
-- `d1:free` — metadata reported text modality.
+- `d1`: metadata reported text + image modalities;
+- `d1:free`: metadata reported text modality.
 
 Direct calls using the System One-shaped Liquid endpoint succeeded with both. That establishes useful Level-1 evidence and some Level-2 smoke evidence; it does not prove Level-3 calibration equivalence to Jev.
 
@@ -369,22 +369,22 @@ The existing `tools/jev-d1-calibrate.mts` now accepts explicit profile/model, a 
 
 Paid d1 calibration was measured 2026-10-05 (Gate F, `tools/jev-d1-calibrate.mts`): 48 real d1 calls over recorded p24 decision states replayed through the production adapter and current question wording. Measured facts and the resulting **paid-profile-only** thresholds:
 
-- **Wire defect found + fixed**: every singleton offer (one grounded candidate) failed `422 A Choice needs at least 2 options` — 44.1% of p24 and 14.6% of p23 calls were singletons. Fix: singleton `action` Choices carry an explicit `DECLINE` second label (never an actuation; a declined sole action is a beta-form vote routed through `abandonVerdict`). Post-fix: 48/48 calls succeed; d1 chose DECLINE on 14/21 singleton frames, always with beta P >= 0.68 (coherent cross-head behavior).
-- **action confidence**: mean 0.576, p50 0.635, p10 0.230 — the Jev-tuned `lowConfidenceThreshold` 0.55 would escalate ~40% of d1 decisions. Profile field `lowConfidenceThreshold: 0.2` isolates the ~6% genuinely-uncertain tail (env `BUDDY_LOW_CONFIDENCE_THRESHOLD` overrides; other profiles keep 0.55).
+- **Wire defect found + fixed**: every singleton offer (one grounded candidate) failed `422 A Choice needs at least 2 options`: 44.1% of p24 and 14.6% of p23 calls were singletons. Fix: singleton `action` Choices carry an explicit `DECLINE` second label (never an actuation; a declined sole action is a beta-form vote routed through `abandonVerdict`). Post-fix: 48/48 calls succeed; d1 chose DECLINE on 14/21 singleton frames, always with beta P >= 0.68 (coherent cross-head behavior).
+- **action confidence**: mean 0.576, p50 0.635, p10 0.230: the Jev-tuned `lowConfidenceThreshold` 0.55 would escalate ~40% of d1 decisions. Profile field `lowConfidenceThreshold: 0.2` isolates the ~6% genuinely-uncertain tail (env `BUDDY_LOW_CONFIDENCE_THRESHOLD` overrides; other profiles keep 0.55).
 - **abandon_option (beta)**: mean 0.358, p50 0.281, p90 0.799; 40% of frames reached 0.5 vs 0% recorded for Jev (whose beta was pathology-suppressed, see #360). Profile field `abandonThreshold: 0.8` keeps Option-ending exceptional (~6% of sampled frames) instead of routine. Resolution order: Option `abortThreshold` > `BUDDY_ABANDON_THRESHOLD` env > profile field > 0.5 default.
-- **danger confidence**: mean 0.408, p50 0.391 (n=7) — the 0.4 evidence gate keeps roughly the top half; retained.
-- **should_retreat**: 6 strong_false / 1 uncertain / 1 strong_true — the 0.30/0.70 band behaves.
-- **action agreement with recorded Jev answers**: 21/48 — Jev itself oscillated on identical states (Gate E), so disagreement is not a quality regression signal; d1's top-label probability p50 0.764 shows decisive Choice distributions.
+- **danger confidence**: mean 0.408, p50 0.391 (n=7): the 0.4 evidence gate keeps roughly the top half; retained.
+- **should_retreat**: 6 strong_false / 1 uncertain / 1 strong_true: the 0.30/0.70 band behaves.
+- **action agreement with recorded Jev answers**: 21/48: Jev itself oscillated on identical states (Gate E), so disagreement is not a quality regression signal; d1's top-label probability p50 0.764 shows decisive Choice distributions.
 - **latency**: p50 ~0.41 s per batch (includes DECLINE-leg calls); `usage.outputTokens` remains 0.
 
-Level-3 re-measurement 2026-10-05 (post-v7-corpus support, `05a6fe63`; 48 live re-asks sampled across the now-mixed v6+v7 corpus — 6,307 ok calls, including p24.9 d1-era records replayed as recorded questions + DECLINE injection):
+Level-3 re-measurement 2026-10-05 (post-v7-corpus support, `05a6fe63`; 48 live re-asks sampled across the now-mixed v6+v7 corpus, 6,307 ok calls, including p24.9 d1-era records replayed as recorded questions + DECLINE injection):
 
-- **action agreement**: 29/48 vs recorded answers — higher than the original 21/48 because the corpus now contains d1-era records where recorded and re-asked answers share one model (self-consistency), alongside v6 Jev-era cross-model pairs.
-- **action confidence**: mean 0.663, p50 0.758 — consistent with the original 0.576/0.635; the profile `lowConfidenceThreshold: 0.2` remains correct (13/48 below the Jev-tuned 0.55).
-- **topProb**: p50 0.841 — decisive distributions confirmed.
-- **abandon_option**: adoptAtHalf 25/48 vs recorded 7/48 — d1's higher abandon inclination re-confirmed; profile `abandonThreshold: 0.8` remains correct.
-- **danger confidence**: mean 0.423 (n=8) — matches the original 0.408; the 0.4 gate stands.
-- **should_retreat**: 5 strong_false / 3 uncertain / 0 strong_true — band behaves.
+- **action agreement**: 29/48 vs recorded answers: higher than the original 21/48 because the corpus now contains d1-era records where recorded and re-asked answers share one model (self-consistency), alongside v6 Jev-era cross-model pairs.
+- **action confidence**: mean 0.663, p50 0.758: consistent with the original 0.576/0.635; the profile `lowConfidenceThreshold: 0.2` remains correct (13/48 below the Jev-tuned 0.55).
+- **topProb**: p50 0.841: decisive distributions confirmed.
+- **abandon_option**: adoptAtHalf 25/48 vs recorded 7/48: d1's higher abandon inclination re-confirmed; profile `abandonThreshold: 0.8` remains correct.
+- **danger confidence**: mean 0.423 (n=8): matches the original 0.408; the 0.4 gate stands.
+- **should_retreat**: 5 strong_false / 3 uncertain / 0 strong_true: band behaves.
 - **latency**: p50 0.409 s; paid `liquid-direct-d1` healthy end-to-end (48/48 ok, `outputTokens` 0).
 
 ### Free-primary measurement (2026-10-06)

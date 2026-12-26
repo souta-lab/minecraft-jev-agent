@@ -86,11 +86,11 @@ The first layout keeps code that changes for the same product capability physica
 
 Not everything is a product feature. Some packages are architectural mechanisms used by many features and should remain independent:
 
-- `vtr/` — authority kernel, lifecycle, resources, effects, verification primitives;
-- `jev/` — semantic/tactical decision policy infrastructure;
-- `system2/` — sparse synthesis/repair/decomposition infrastructure;
-- `minecraft/` — backend-specific runtime implementation boundary;
-- `app/` — composition/bootstrap/orchestration wiring.
+- `vtr/`: authority kernel, lifecycle, resources, effects, verification primitives;
+- `jev/`: semantic/tactical decision policy infrastructure;
+- `system2/`: sparse synthesis/repair/decomposition infrastructure;
+- `minecraft/`: backend-specific runtime implementation boundary;
+- `app/`: composition/bootstrap/orchestration wiring.
 
 These are valid top-level packages because they have coherent responsibilities independent of any single feature.
 ## 5. TypeScript naming and package design
@@ -364,10 +364,10 @@ Documentation is organized first by **role**, then by feature where appropriate.
 
 Every durable document should fit one primary class:
 
-- **Normative** — current rules and architecture. Examples: authority constitution, canonical architecture, package architecture.
-- **Operational** — procedures for running, validating, deploying, probing, or recovering the system.
-- **Status** — current progress, milestones, TODOs, active blockers, and short-lived coordination state.
-- **Historical / evidence** — superseded architecture, completed milestone reports, prior investigations, and preserved rationale.
+- **Normative**: current rules and architecture. Examples: authority constitution, canonical architecture, package architecture.
+- **Operational**: procedures for running, validating, deploying, probing, or recovering the system.
+- **Status**: current progress, milestones, TODOs, active blockers, and short-lived coordination state.
+- **Historical / evidence**: superseded architecture, completed milestone reports, prior investigations, and preserved rationale.
 
 Do not mix these classes in one directory merely because every file is Markdown.
 
@@ -394,13 +394,13 @@ Use these as semantic categories, not as mandatory empty directories. Create the
 
 Typical ownership:
 
-- `docs/architecture/` — current cross-cutting architecture and structural rules;
-- `docs/development/` — development method, definition of done, testing and regression guidance;
-- `docs/operations/` — runbooks, acceptance procedures, runtime operations, recovery and evidence procedures;
-- `docs/status/` — current project status, active milestones and TODOs;
-- `docs/milestones/` — milestone-specific plans and acceptance material that is still operationally relevant;
-- `docs/features/` — feature-owned architecture, migration and acceptance material;
-- `docs/history/` — clearly superseded material retained for provenance or rationale.
+- `docs/architecture/`: current cross-cutting architecture and structural rules;
+- `docs/development/`: development method, definition of done, testing and regression guidance;
+- `docs/operations/`: runbooks, acceptance procedures, runtime operations, recovery and evidence procedures;
+- `docs/status/`: current project status, active milestones and TODOs;
+- `docs/milestones/`: milestone-specific plans and acceptance material that is still operationally relevant;
+- `docs/features/`: feature-owned architecture, migration and acceptance material;
+- `docs/history/`: clearly superseded material retained for provenance or rationale.
 
 ### 10.3 Feature documentation follows feature ownership
 
@@ -510,10 +510,10 @@ The canonical package destination should be chosen before deeper refactoring, so
 
 Within the same migration phase, prefer separate commits for these change classes:
 
-1. **Structural move** — file/directory relocation, import rewrites, deliberate compatibility re-exports if temporarily required. Preserve behavior.
-2. **Dependency cleanup** — remove cycles, invert dependencies through consumer-owned ports, narrow public surfaces, remove illegal cross-package imports. Preserve runtime semantics.
-3. **Internal refactor** — split oversized modules, clarify state ownership, remove wrappers, reduce accidental exports, rename misleading internals. Preserve externally observable behavior unless a separate semantic change is explicitly intended.
-4. **Semantic change** — behavior, policy, authority, lifecycle, verification, scheduling, or mutation semantics. This is a separate change class and must not be hidden inside a PBF migration.
+1. **Structural move**: file/directory relocation, import rewrites, deliberate compatibility re-exports if temporarily required. Preserve behavior.
+2. **Dependency cleanup**: remove cycles, invert dependencies through consumer-owned ports, narrow public surfaces, remove illegal cross-package imports. Preserve runtime semantics.
+3. **Internal refactor**: split oversized modules, clarify state ownership, remove wrappers, reduce accidental exports, rename misleading internals. Preserve externally observable behavior unless a separate semantic change is explicitly intended.
+4. **Semantic change**: behavior, policy, authority, lifecycle, verification, scheduling, or mutation semantics. This is a separate change class and must not be hidden inside a PBF migration.
 
 A single tiny commit may combine categories only when the separation would be artificial and the diff remains obviously auditable. For authority-sensitive code, default to stricter separation.
 

@@ -2,16 +2,16 @@
 
 Generated from real evidence only. Every section is labeled EVIDENCE or UNKNOWN; no value is invented.
 
-## Base commit (origin/main) — EVIDENCE
+## Base commit (origin/main): EVIDENCE
 - sha: `65a69dea19360c4a122d39c70096d477c4a73768`
 - subject: Require floor occupancy for staircase waypoints
 - date: 2026-10-08T19:44:33+09:00
 
-## Open pull requests — EVIDENCE
+## Open pull requests: EVIDENCE
 - count: 0
 - no open pull requests
 
-## Open issues — EVIDENCE
+## Open issues: EVIDENCE
 - count: 0
 - P0: 0
 - P1: 0
@@ -19,10 +19,10 @@ Generated from real evidence only. Every section is labeled EVIDENCE or UNKNOWN;
 - labels: no labels
 - no open issues
 
-## Resident snapshot — UNKNOWN
+## Resident snapshot: UNKNOWN
 live: unavailable
 
-## CI gate (repo-invariants) — EVIDENCE
+## CI gate (repo-invariants): EVIDENCE
 - verdict: INFRA_UNKNOWN
 - run: 37765476919
 - head: 65a69dea19360c4a122d39c70096d477c4a73768
@@ -36,7 +36,7 @@ live: unavailable
 - NOTE: no job executed a step. This run is NOT a code verdict (issue #299).
 - NOTE: do not cite GitHub Actions as a passing or failing gate for this head until the workflow actually runs.
 
-## Evidence commands — EVIDENCE
+## Evidence commands: EVIDENCE
 - `git log -1 --format=%H%n%s%n%cI origin/main`
 - `gh pr list --state open --limit 1000 --json number,title,headRefName`
 - `gh issue list --state open --limit 1000 --json number,title,labels`

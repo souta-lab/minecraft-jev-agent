@@ -1,4 +1,4 @@
-# CLEAN-RUN EXECUTION — the ordered steps for the real M3 attempt
+# CLEAN-RUN EXECUTION: the ordered steps for the real M3 attempt
 
 **Requirement, verbatim:** *「M3達成はnew seed new world、keepinvなどの補助ゼロで証明すること。実験は今のワールドで良い。」*
 
@@ -54,7 +54,7 @@ bun install --frozen-lockfile
 git rev-parse HEAD          # must print $FROZEN
 ```
 
-## 2. Prepare the clean world — dry-run first, then apply
+## 2. Prepare the clean world: dry-run first, then apply
 
 ```bash
 cd /home/s0u7a/mc-ai-worktrees/m3-clean-run
@@ -89,10 +89,10 @@ Before 2b, confirm the two real targets are absent: `/home/s0u7a/mc-server/m3cle
 Refusals are fail-closed and reuse-proof: an unfrozen SHA, a descriptor that is not
 CLEAN, a protected/`world*` level name, a `level.dat` in the target, a seed already
 in `attempts.json`, a bot in `ops.json`, a `server-port` that disagrees with
-`serverId`. `--environment <template>` alone exits 1 (sourceSha UNSET) — that is
+`serverId`. `--environment <template>` alone exits 1 (sourceSha UNSET), that is
 correct, not a bug: the template cannot authorise a run.
 
-## 3. Stop the resident host and the server  [OPERATOR — H4]
+## 3. Stop the resident host and the server  [OPERATOR: H4]
 
 Stop the existing resident through **its own** control socket and wait for its
 process to exit. Then stop Leaf gracefully from its console and wait for that
@@ -105,7 +105,7 @@ it through `--config`; `agent-runner.mts` receives the same path through
 `BUDDY_SERVER_PROPERTIES_PATH` when it writes the HOST acceptance record. This
 keeps seed attestation aligned without changing shared server configuration.
 
-## 4. Start the server on the clean config / level name  [OPERATOR — H4]
+## 4. Start the server on the clean config / level name  [OPERATOR: H4]
 
 ```bash
 cd /home/s0u7a/mc-server
@@ -134,7 +134,7 @@ execute in minecraft:the_nether run gamerule               -> nether rules
 execute in minecraft:the_end run gamerule                  -> end rules
 ```
 
-`keep_inventory` must be **false in all three listings** — the M3 route dies in the
+`keep_inventory` must be **false in all three listings**: the M3 route dies in the
 Nether, and gamerules are per dimension in this build. Ids are the snake_case
 1.21.11 ids; camelCase is rejected. A fresh world already carries the vanilla
 defaults this descriptor declares, so a non-default value here means the world is

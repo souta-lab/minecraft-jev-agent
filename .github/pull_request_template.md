@@ -13,7 +13,7 @@ What changed, in one paragraph:
 - [ ] Resident durable state / lifecycle / actuation ownership changed
 - [ ] None of the above
 
-Durable schema/ownership migration required? **yes / no** — details:
+Durable schema/ownership migration required? **yes / no**: details:
 
 Rollout: **baseline / shadow / experimental / authoritative / no runtime behavior change**
 

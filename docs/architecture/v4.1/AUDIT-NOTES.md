@@ -23,7 +23,7 @@ The original `/home/s0u7a/mc-ai` working tree was not modified. It was dirty at 
 - world memory, combat, crafting, smelting/container, portal, search/acquisition-related mechanics
 - current Reach VTR contract/controller/mission runtime/scheduler/safety/runtime adapter and acceptance delta
 
-## Jev usage search — required before redesign
+## Jev usage search: required before redesign
 
 Repository search found the actual production/harness pattern rather than relying on naming alone:
 
@@ -49,7 +49,7 @@ Architecture conclusion: V4.1 keeps Jev strong as a batched fast typed decision 
 
 The protected Reach acceptance worktree was observed at `ed6e4ddb6a57e20b72a833e9e2b3e69227f09e34` during the architecture audit and later at `eaec89bb3b29e925f70dceb86e073249e62993b2` during final validation. That advance occurred outside this V4.1 worktree. No files, branches, commits, resets, or leases in the Reach acceptance worktree were modified by this redesign.
 
-## V4.1.2 production-hardening audit — 2026-09-25/26
+## V4.1.2 production-hardening audit: 2026-09-25/26
 
 - worktree: `/home/s0u7a/vtr-worktrees/v412-production-hardening-20260925`
 - branch: `arch/v4.1.2-production-hardening-20260925`
