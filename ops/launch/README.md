@@ -64,7 +64,7 @@ is `<instance>/minecraft/logs/latest.log`.
 
 Fabric loads every `*.jar` in
 `/home/s0u7a/.local/share/PrismLauncher/instances/Fabulously Optimized/minecraft/mods/`.
-Just drop mod jars there — no launcher change needed. The script reports the
+Just drop mod jars there, no launcher change needed. The script reports the
 number of jars it sees before launching.
 
 Extra mods installed for MC 26.2 / Fabric (newest version with
@@ -138,5 +138,5 @@ bun /home/s0u7a/mc-ai/ops/ops/launch/launch.mjs --mc-version 1.21.11 --vanilla \
 - Missing libraries/assets are downloaded on demand; `--download-assets` also
   fills in asset objects missing from the reused PrismLauncher cache.
 - 1.21.11 declares `javaVersion.majorVersion = 21`; the launcher picks the
-  bundled Temurin JRE 25 (which runs 1.21.11 fine) — pass
+  bundled Temurin JRE 25 (which runs 1.21.11 fine), pass
   `--java /usr/lib/jvm/java-21-openjdk-amd64/bin/java` to force Java 21.

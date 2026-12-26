@@ -1,9 +1,9 @@
-# Minecraft 26.1.2 sandbox — Leaf server + stock offline Mineflayer bot
+# Minecraft 26.1.2 sandbox: Leaf server + stock offline Mineflayer bot
 
 Headless **Leaf** (Paper fork) **26.1.2** server in offline mode plus a minimal
 **stock** Mineflayer bot on the same machine. No Microsoft/Xbox account is used
 anywhere: the server runs `online-mode=false` and the bot connects with
-`auth: 'offline'`. Nothing is patched — the published
+`auth: 'offline'`. Nothing is patched, the published
 `mineflayer` / `minecraft-protocol` / `minecraft-data` stack supports
 MC 26.1.2 (protocol **775**) out of the box.
 
@@ -101,16 +101,16 @@ Any vanilla (or client-modded) Minecraft **26.1.2** client works:
 
 The server accepts offline/unauthenticated clients because `online-mode=false`
 and `enforce-secure-profile=false`. Client-side mods are entirely the player's
-choice — nothing is required server-side.
+choice, nothing is required server-side.
 
 ## Troubleshooting
 
-- **`UnsupportedClassVersionError` / `Unsupported Java detected`** — use the
+- **`UnsupportedClassVersionError` / `Unsupported Java detected`**: use the
   Temurin 25 GA JRE (default in `start.sh`).
-- **`Server version '26.1.2' is not supported`** — should not happen with the
+- **`Server version '26.1.2' is not supported`**: should not happen with the
   published packages; check `bun pm ls mineflayer minecraft-protocol minecraft-data`.
-- **Port 25565 already in use** — stop the old server
+- **Port 25565 already in use**: stop the old server
   (`kill "$(pgrep -f leaf-26.1.2-3.jar)"`) or change `server-port`.
-- **World files** — live in `/home/s0u7a/mc-server/world`. The previous
+- **World files**: live in `/home/s0u7a/mc-server/world`. The previous
   Minecraft 26.2 world was moved to `world-26.2-backup` because 26.1.2 cannot
   load a newer-version world.

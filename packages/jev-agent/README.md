@@ -117,7 +117,7 @@ bun scripts/apply-movement-patch.mjs --check
 ```
 
 The patch is reversible: `rm -rf node_modules && bun install --frozen-lockfile --ignore-scripts` gives back
-stock. It is a strict subset of PR #4063 — no git pin, no fork, no `any`, and the
+stock. It is a strict subset of PR #4063, no git pin, no fork, no `any`, and the
 five hunks each carry a `[jev-agent patch]` comment explaining the change. Scripts:
 `movement-patch-test.mts` (bare-mineflayer step/pit/26 m verification with a
 server-side observer bot) and `movement-ab.mjs` (loads any mineflayer dir for A/B).
@@ -191,7 +191,7 @@ The AI SDK v7 evaluation model supports exactly `choice` | `score` | `boolean` (
 `goal_progress` are `score`; `need_replan` is `boolean`. Probabilities are rounded to 2 decimals
 (`rounding.probabilityDecimals`), `usage.inputTokens` is available, and
 `providerMetadata.typesafe.confidence[questionId]` carries TypeSafe's **calibrated** per-question
-confidence — it is never assumed to be distribution sharpness and is validated against outcomes in
+confidence, it is never assumed to be distribution sharpness and is validated against outcomes in
 the decision log.
 
 ### Rate-limit handling
@@ -308,22 +308,22 @@ Running the demo on **Leaf 26.1.2 / protocol 775 with `mineflayer@4.39.0` + `min
   and the server no longer has the dug `oak_log` at `(6,63,-67)`.
 * Event-driven proof: in the 11,224 ms verified-dig action, the `heartbeat` trigger fired ~every
   500 ms and **every one was deferred** (`trigger=heartbeat deferred while action#1 … is in flight`),
-  and exactly **1** Jev call was made for the whole action — the one that initiated it.
+  and exactly **1** Jev call was made for the whole action, the one that initiated it.
 * Latency distribution from the successful real calls in `logs/jev-calls.jsonl`:
   `n=4, p50=787 ms, p95=845 ms, max=855 ms` (429 backoff excluded).
 
 ## Stubbed / not yet built
 
-* **System 2 brain** — only the escalation triggers and the `System2Brain` hook exist (`StubSystem2`).
-* **Item pickup / locomotion** — on this server the movement defect above still limits walking; the
+* **System 2 brain**: only the escalation triggers and the `System2Brain` hook exist (`StubSystem2`).
+* **Item pickup / locomotion**: on this server the movement defect above still limits walking; the
   verified dig lands, but walking onto the drop is not reliable end-to-end.
-* **Confidence calibration** — the decision log records predicted confidence next to the observed
+* **Confidence calibration**: the decision log records predicted confidence next to the observed
   outcome; the thresholds are still defaults until enough real data accumulates.
 
 ## M0 closed loop (first out-of-reach navigation)
 
-The first true closed loop — **perception → Jev decision → navigation → re-observe → Jev decision →
-dig → verify** — runs end-to-end against the live Leaf server. The enabling change is in
+The first true closed loop, **perception → Jev decision → navigation → re-observe → Jev decision →
+dig → verify**, runs end-to-end against the live Leaf server. The enabling change is in
 `candidates.ts`: an out-of-reach log is no longer offered as a walk-and-dig `MINE`. It is
 `MINE:<id>` only while already in reach; otherwise it is `MOVE:<id>` (a separate navigation
 decision) whose target is the sensor's own `adjacentStandable` spot. When the walk completes, the
@@ -358,7 +358,7 @@ counts a `MINE` result with `blockRemoved=true` and `targetName === goal.targetI
 item, matching the VERIFY rule that accepts `blockRemoved` + `dropObserved`.
 
 Honest limitation: navigation is only reliable on **short, flat, open-ground routes**. The default
-`AI_Bot` saved position had no flat access to any out-of-reach log — every executable target's
+`AI_Bot` saved position had no flat access to any out-of-reach log, every executable target's
 walk-up spot was 2–6 blocks up a hillside/canopy, and both actuations stalled with
 `packet locomotion blocked before (2.5,65,-68.5)` / `path_reset stuck`. The run above uses a spawn
 (`AI_M32`) whose nearest out-of-reach log has a flat 3-node route; terrain-contact climbing is still
