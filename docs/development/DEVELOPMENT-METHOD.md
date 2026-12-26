@@ -67,8 +67,8 @@ Rules:
 2. `docs/operations/RESIDENT-MODE.md` §13-0 is a design/evidence document. Its "SUPERSEDE §13" note only
    supersedes `docs/operations/RESIDENT-MODE.md` §13 (the LLM-planner-first ordering inside the same file). It
    does **not** outrank root `AGENTS.md`. Where §13-0's P0-P6 ladder conflicts with the current
-   root `AGENTS.md` §2 order — which now puts P0 methodology/evidence integrity (#63) first and
-   the Grounded-Options skeleton ahead of LLM-planner authority — `AGENTS.md` §2 wins.
+   root `AGENTS.md` §2 order, which now puts P0 methodology/evidence integrity (#63) first and
+   the Grounded-Options skeleton ahead of LLM-planner authority, `AGENTS.md` §2 wins.
 3. `packages/buddy-driver/AGENTS.md` is a scoped elaboration and inherits root policy. It must be read
    after root `AGENTS.md`, and may not silently supersede it.
 4. On conflict between a lower and a higher document: stop, set the affected claim to
@@ -198,7 +198,7 @@ Rules:
   `buddy.log` is labelled `FALLBACK` and cannot by itself produce `PASS`.
 - Marker names are claims, not evidence. Validate the semantics the marker is supposed to mean.
 
-#### Worked example 1 — `BETA_SHADOW` is not proof that beta was shadow-only (issue #22)
+#### Worked example 1: `BETA_SHADOW` is not proof that beta was shadow-only (issue #22)
 
 ```
 POLICY      #22 / #24: `abandon_option` beta is shadow-only by default; it may never, by itself,
@@ -221,10 +221,10 @@ reopened for exactly this. The marker must be validated against the authority fl
 (`betaAuthority=false`) and the actual decision (`JEV_HEADS -> continue`), not its name.
 
 Post-V4.1.2 note: the `BUDDY_BETA_AUTHORITY` selector and `resolveBetaAuthority()` were
-deleted in the selector-removal cutover — beta is structurally shadow-only now, not
+deleted in the selector-removal cutover, beta is structurally shadow-only now, not
 flag-gated. Treat the IMPLEMENTED citations above as historical.
 
-#### Worked example 2 — the listener leak (#13) is not closed by a marker observation
+#### Worked example 2: the listener leak (#13) is not closed by a marker observation
 
 ```
 POLICY      docs/operations/RESIDENT-MODE.md §13-0 P1 / root AGENTS.md §2: listener counts must not grow across
@@ -242,7 +242,7 @@ Lesson: "`listenerLeak=false` observed once" does not close #13; closure needs a
 `COMPLIANCE=PASS`, and GitHub state / implementation state / test state / live acceptance state
 are recorded separately (§7).
 
-#### Worked example 3 — the #12 gate read on run-scoped evidence
+#### Worked example 3: the #12 gate read on run-scoped evidence
 
 ```
 POLICY      Issue #12 acceptance: replace the head with the prerequisite chain and resume
@@ -341,7 +341,7 @@ runs/<runId>/
 `tools/run-artifacts.mjs` writes and reads this layout, slices a log by runId (`window`, `slice`)
 or by time range, and resolves which evidence a gate will read (`resolve`). `runs/` is git-ignored
 runtime data. Gates prefer the current run's artifacts, then a runId slice of the shared log, and
-only then fall back to all-time counts — which they label
+only then fall back to all-time counts, which they label
 `FALLBACK: all-time shared buddy.log (mixes commits/worlds/lanes)`:
 
 | Gate | Run-scoped first | Fallback label |
@@ -466,7 +466,7 @@ The backlog is issue-driven, and the external reviewer supplies code-level root 
 Canonical priority order (root policy; see §1.1):
 
 1. Human explicit instruction.
-2. Root `AGENTS.md` — §0.7 authority hierarchy and §2 priority. §2 now puts P0
+2. Root `AGENTS.md`: §0.7 authority hierarchy and §2 priority. §2 now puts P0
    methodology/evidence integrity (#63) first, then P1 safety/durability, then the #11
    Grounded-Options skeleton, then shadow/eval, then Mercury correctness, then #24, M2, #35, #41,
    M3/M4.

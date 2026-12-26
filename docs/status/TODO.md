@@ -1,4 +1,4 @@
-# TODO — AI_Buddy / Minecraft agent（優先順・正典）
+# TODO: AI_Buddy / Minecraft agent（優先順・正典）
 
 > 最終目標: **M4（Ender Dragon 討伐）**。M2（鉄器時代）は通過点。
 > 運用: ユーザーの発言を待たない。やることが無ければ自分で仕事を考えて着手する（`AGENTS.md` §0）。

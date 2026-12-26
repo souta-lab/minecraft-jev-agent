@@ -55,11 +55,11 @@ corpus, or whether Jev is derived from any particular public LLM.
 
 TypeSafe's first-party terminology has three primitives:
 
-1. **Choice** — select one member of a caller-defined option set and return a probability
+1. **Choice**: select one member of a caller-defined option set and return a probability
    distribution/confidence. TypeSafe says Jev supports Choice cardinality up to 255; very high
    cardinality choices may use a two-stage procedure internally.
-2. **Score** — place the state on an ordered scale, returning a score plus a distribution/confidence.
-3. **Noul** — a calibrated yes/no probability used for gates, filters, and boolean judgments.
+2. **Score**: place the state on an ordered scale, returning a score plus a distribution/confidence.
+3. **Noul**: a calibrated yes/no probability used for gates, filters, and boolean judgments.
 
 The Vercel AI SDK exposes the Noul-shaped primitive as `type: 'boolean'`; that is an SDK/API naming
 difference, not evidence that the model has a different fourth primitive.
@@ -77,7 +77,7 @@ It does **not** mean Jev cannot choose the wrong option, assign a bad score, or 
 calibrated probability on a particular example. TypeSafe's own evaluations compare accuracy and
 calibration, and its product design explicitly encourages confidence thresholds and escalation of
 uncertain cases. Treat Jev as bounded probabilistic intelligence, not an oracle.
-## 4. Performance and cost claims — with caveats
+## 4. Performance and cost claims: with caveats
 
 TypeSafe publishes these first-party figures for Jev/System-One-shaped workloads:
 
@@ -156,7 +156,7 @@ candidate set and rejects an unknown id.
 Jev does not know Minecraft truth unless we put that truth in `state`. If a crucial fact is omitted,
 stale, compressed away, or incorrectly summarized, a perfectly functioning Jev call can still
 make a poor decision. Type safety cannot repair missing evidence.
-## 7. Why Jev is a good fit for Minecraft — and where it is not
+## 7. Why Jev is a good fit for Minecraft: and where it is not
 
 Jev's interface is unusually well matched to the high-frequency control layer of an embodied
 agent when the environment adapter already provides grounded options:
@@ -257,7 +257,7 @@ Provider / integration sources:
 
 Repository evidence:
 
-- GitHub issue **#360** — `recover_vertical_access` live oscillation audit.
+- GitHub issue **#360**: `recover_vertical_access` live oscillation audit.
 - `packages/buddy-driver/logs/jev/run.jsonl` for the measured Jev π/β activity described in §8.
 
 ## 12. One-line summary

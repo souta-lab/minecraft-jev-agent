@@ -41,7 +41,7 @@ RELOADABLE  generation-entry.ts + ../jev-agent/src/**  (one bundled file)
 `../jev-agent/src/**` into **one hash-stamped file**
 (`data/resident/gen-<sha12>.mjs`, `packages:'external'` so
 `new Movements(bot)` is the host's own pathfinder class). One file == one URL,
-so the whole controller graph swaps atomically — never per-module `?v=`.
+so the whole controller graph swaps atomically, never per-module `?v=`.
 
 Swap order (P1 atomic): `build → import → structural smoke → prepare(new) → previous.quiesce()
 → snapshot → new healthcheck → ACTION LEASE SWITCH (commit point) → next.start() → previous.dispose()`.
@@ -58,7 +58,7 @@ is logged separately and never gates reload. WorldMemory is namespaced by
 State across a swap: `quiesce()` calls `controller.stop()`, which persists the
 goal-queue ledger (`buddy-ledger.json`); the new generation bootstraps its ladder
 then `bootstrapPlan()` restores the ledger. Inventory and position are **live on
-the bot** — the host never copies them (no drift).
+the bot**: the host never copies them (no drift).
 
 Stale-ledger guard: if the bot died and dropped its tools, the ledger's "done"
 tools are no longer true. `resolveLedgerPath()` rejects/archives a ledger whose

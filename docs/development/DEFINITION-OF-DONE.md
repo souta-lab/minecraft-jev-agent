@@ -12,13 +12,13 @@ A task may merge before its final evidence exists, but the issue must remain vis
 
 Every completed task must satisfy the gates that apply to its class:
 
-1. **Scope/authority is explicit** — which subsystem and authority boundary changed is known.
-2. **Implementation is landed** — when the task changes code/docs, the intended change is on current main, not only a stale lane.
-3. **Required deterministic checks pass** — exact commands/results are recorded; known-red baselines use no-new-regression evidence.
-4. **Evidence strength matches the claim** — a unit test cannot prove live embodied behavior; replay cannot prove a counterfactual closed loop.
-5. **Repository state is reconciled** — linked issue/PR/routing state says what remains; merged work is not left looking unimplemented.
-6. **No duplicate authority path is left accidentally active** — migrations identify baseline/shadow/authoritative status and rollback where relevant.
-7. **Remaining gaps are explicit** — partial work is allowed; false completion is not.
+1. **Scope/authority is explicit**: which subsystem and authority boundary changed is known.
+2. **Implementation is landed**: when the task changes code/docs, the intended change is on current main, not only a stale lane.
+3. **Required deterministic checks pass**: exact commands/results are recorded; known-red baselines use no-new-regression evidence.
+4. **Evidence strength matches the claim**: a unit test cannot prove live embodied behavior; replay cannot prove a counterfactual closed loop.
+5. **Repository state is reconciled**: linked issue/PR/routing state says what remains; merged work is not left looking unimplemented.
+6. **No duplicate authority path is left accidentally active**: migrations identify baseline/shadow/authoritative status and rollback where relevant.
+7. **Remaining gaps are explicit**: partial work is allowed; false completion is not.
 
 ## Task classes
 
@@ -40,7 +40,7 @@ Live evidence is not required unless the issue explicitly asks for it.
 
 ### 2. Architecture / refactor
 
-**Scope limit — PERMANENT ARCHITECTURE LOCK:** "architecture/refactor" work means structural work *inside* the permanently locked V4.1.2 constitution (`AGENTS.md` PERMANENT ARCHITECTURE LOCK; checkpoint `092a5b38`). It can never change authority ownership, the Kernel/Jev/System2/controller/backend split, or SUCCESS ownership, and it never produces or gates on a successor architecture.
+**Scope limit, PERMANENT ARCHITECTURE LOCK:** "architecture/refactor" work means structural work *inside* the permanently locked V4.1.2 constitution (`AGENTS.md` PERMANENT ARCHITECTURE LOCK; checkpoint `092a5b38`). It can never change authority ownership, the Kernel/Jev/System2/controller/backend split, or SUCCESS ownership, and it never produces or gates on a successor architecture.
 
 Examples: state ownership boundary, Option/Skill contract, controller extraction, event schema.
 

@@ -1,10 +1,10 @@
-# Clean-run M3 acceptance — the recipe
+# Clean-run M3 acceptance: the recipe
 
 **What this is.** The operator requirement is: *Nether 到達を live で証明する
 (M3達成は new seed new world、keepinv などの補助ゼロで証明すること。実験は今のワールドで良い。)*
 The M3 gate (`tools/m3-gate.mjs`) answers *"did this run reach the Nether and hold 12
 eyes of ender with model authority?"*. It cannot answer *"was the world a clean
-world?"* — the live world has `level-seed=2024`, `keep_inventory=true`,
+world?"*, the live world has `level-seed=2024`, `keep_inventory=true`,
 `advance_time=false` in the overworld, operator-granted supplies, summoned mobs
 and flooded terrain, and an M3 PASS there is worthless as M3 evidence.
 

@@ -1,4 +1,4 @@
-# AGENTS.md — V4.1.2 Single-Agent Capability Constitution
+# AGENTS.md: V4.1.2 Single-Agent Capability Constitution
 
 ## 0. Mission and precedence
 
@@ -63,10 +63,10 @@ Keep five identities separate:
 - **transport/profile:** endpoint, auth/secret resolver, wire dialect, timeout/retry/error mapping, and response normalization.
 
 Compatibility has four levels and must not be collapsed into “same JSON”:
-1. **wire/schema compatibility** — request/response can be exchanged;
-2. **primitive semantic compatibility** — Noul/Choice/Score meanings, label identity, probabilities, score ordering, and missing/malformed behavior match the normalized contract;
-3. **behavior/calibration compatibility** — thresholds, confidence, quality, and failure distribution are measured for that model;
-4. **operational compatibility** — timeout/abort, rate limits, auth/credit failures, retries, availability, usage/cost metadata, and provenance behave safely in the resident runtime.
+1. **wire/schema compatibility**: request/response can be exchanged;
+2. **primitive semantic compatibility**: Noul/Choice/Score meanings, label identity, probabilities, score ordering, and missing/malformed behavior match the normalized contract;
+3. **behavior/calibration compatibility**: thresholds, confidence, quality, and failure distribution are measured for that model;
+4. **operational compatibility**: timeout/abort, rate limits, auth/credit failures, retries, availability, usage/cost metadata, and provenance behave safely in the resident runtime.
 
 Production code outside the narrow typed-decision adapter/profile and its tests/telemetry must not branch on provider/model names. A backend/model swap is explicit and provenance-visible; it never creates a second selector, a silent fallback authority, or permission for the model to invent actions. Code still owns grounded candidates, thresholds, lifecycle, leases, effects, resource accounting, and VERIFY; System2 still owns sparse WHAT/decomposition/repair; Kernel still owns trusted truth/Mission/SUCCESS.
 

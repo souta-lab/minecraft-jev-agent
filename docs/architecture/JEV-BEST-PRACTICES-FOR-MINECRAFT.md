@@ -39,7 +39,7 @@ Until the compact-state + decision-epoch gates in §18 pass, resuming the portal
 
 ## 1. Evidence hierarchy used for this guide
 
-### A. First-party TypeSafe sources — highest external weight
+### A. First-party TypeSafe sources: highest external weight
 
 1. TypeSafe AI, *Introducing System One Models & Jev* (2026-09-15)  
    https://typesafe.ai/blog/introducing-system-one-models-and-jev
@@ -53,25 +53,25 @@ Until the compact-state + decision-epoch gates in §18 pass, resuming the portal
 
 First-party claims establish the intended primitive: structured program state, predeclared typed outputs, parallel answers, probabilities/confidence, code-composed workflows, and real-time use.
 
-### B. Public implementations — implementation evidence, not vendor guarantees
+### B. Public implementations: implementation evidence, not vendor guarantees
 
-- `fhshaik/typesafe-mario` — compact object-centric emulator state, code-derived timing facts, Choice+Noul+Score in one request.  
+- `fhshaik/typesafe-mario`: compact object-centric emulator state, code-derived timing facts, Choice+Noul+Score in one request.  
   https://github.com/fhshaik/typesafe-mario
-- `shantanugoel/mario-jev` — movement/jump heads in one request, bounded history, landing interruption, recorded replay.  
+- `shantanugoel/mario-jev`: movement/jump heads in one request, bounded history, landing interruption, recorded replay.  
   https://github.com/shantanugoel/mario-jev
-- `sorrycc/typesafe-snake` — legal moves + flood-fill/dead-end facts computed in code; one Choice per tick; deadline fallback.  
+- `sorrycc/typesafe-snake`: legal moves + flood-fill/dead-end facts computed in code; one Choice per tick; deadline fallback.  
   https://github.com/sorrycc/typesafe-snake
-- `browser-use/jev-ultrafast` — dynamic observed action space, operation + speculative target heads in one request, freshness/occlusion checks, independent DONE verification.  
+- `browser-use/jev-ultrafast`: dynamic observed action space, operation + speculative target heads in one request, freshness/occlusion checks, independent DONE verification.  
   https://github.com/browser-use/jev-ultrafast
-- `HarnessRouter/SystemOneHarness` — observe→compile→encode→decide→gate→execute, finite action space, confidence gates, short history in realtime loops, complete traces.  
+- `HarnessRouter/SystemOneHarness`: observe→compile→encode→decide→gate→execute, finite action space, confidence gates, short history in realtime loops, complete traces.  
   https://github.com/HarnessRouter/SystemOneHarness
-- `TypeSafeAI/typesafe-router` and community playground — closed-set selection, deterministic validation/gating, singleton/local graph behavior, explicit fallbacks.  
+- `TypeSafeAI/typesafe-router` and community playground: closed-set selection, deterministic validation/gating, singleton/local graph behavior, explicit fallbacks.  
   https://github.com/TypeSafeAI/typesafe-router  
   https://github.com/TypeSafeAI/typesafe-playground
 
 TypeSafe's official Doom launch description is useful evidence for high-frequency structured-state use, but as of this review the launch post promises an in-depth walkthrough rather than providing the original Doom controller source. Community “JevDoom” projects are separate demonstrations and must not be presented as the official implementation.
 
-### C. Independent evaluation — secondary evidence
+### C. Independent evaluation: secondary evidence
 
 Recent independent work reinforces several design cautions:
 
@@ -84,7 +84,7 @@ Recent independent work reinforces several design cautions:
 
 These papers do not override first-party behavior or our own measurements. They justify enforcing logical invariants and trust boundaries in code rather than assuming probabilities from separate heads are mutually coherent or adversarially robust.
 
-### D. This repository's own evidence — highest weight for Minecraft behavior
+### D. This repository's own evidence: highest weight for Minecraft behavior
 
 Private p21-p24 logs, exact source/provenance, replayable decision records, VERIFIED outcomes, and Mission conversion determine whether a proposed Minecraft integration is actually better. Public demos are patterns, not proof for our distribution.
 
@@ -94,9 +94,9 @@ Private p21-p24 logs, exact source/provenance, replayable decision records, VERI
 
 TypeSafe describes Jev as a System One Model: state goes in; typed probabilistic decisions come out. Its public API supports:
 
-- **Choice** — one label from a caller-defined finite set + distribution/confidence;
-- **Noul** — `P(true)` for one direct yes/no judgment;
-- **Score** — an ordinal judgment over caller-defined ordered levels + distribution/confidence.
+- **Choice**: one label from a caller-defined finite set + distribution/confidence;
+- **Noul**: `P(true)` for one direct yes/no judgment;
+- **Score**: an ordinal judgment over caller-defined ordered levels + distribution/confidence.
 
 Multiple questions share one `state` and are evaluated in one request. TypeSafe explicitly frames reliable automation as **many independent, decomposed judgments plus ordinary program rules**, not one giant prompt that owns the whole policy.
 
@@ -804,7 +804,7 @@ This turns future cost/quality questions into measurements rather than archaeolo
 
 ---
 
-## 17. Anti-patterns — reject in review
+## 17. Anti-patterns: reject in review
 
 1. **World-dump prompting:** serializing most runtime state because the model “might need it.”
 2. **Dual representation:** sending raw + semantic copies of the same facts.
@@ -828,7 +828,7 @@ This turns future cost/quality questions into measurements rather than archaeolo
 
 Minecraft gameplay remains parked until these are satisfied in order.
 
-### Gate A — canonical projection audit
+### Gate A: canonical projection audit
 
 - enumerate every current model-facing state field;
 - identify the question(s) that consume it;
@@ -836,27 +836,27 @@ Minecraft gameplay remains parked until these are satisfied in order.
 - classify exact-computable vs judgment evidence;
 - log serialized size/token contribution by section.
 
-### Gate B — compact DecisionState
+### Gate B: compact DecisionState
 
 - introduce one versioned canonical model-facing state;
 - raw/debug runtime state remains in evidence logs but is not duplicated into inference;
 - exact computations move to code-owned derived facts;
 - question instructions are reduced to direct judgments + criteria.
 
-### Gate C — semantic epoch/commitment repair
+### Gate C: semantic epoch/commitment repair
 
 - physical microsteps of one admitted semantic action do not automatically reopen WHICH;
 - query reasons are typed and logged;
 - meaningful interrupt boundaries are explicit;
 - no ad-hoc single-candidate authority bypass.
 
-### Gate D — parallel-head contract
+### Gate D: parallel-head contract
 
 - independent heads sharing one snapshot batch in one request;
 - unused speculative heads cannot execute;
 - each head has a documented application consumer and threshold/gate.
 
-### Gate E — replay + holdout proof
+### Gate E: replay + holdout proof
 
 - p23/p24 representative replay corpus;
 - sealed holdout;
@@ -864,21 +864,21 @@ Minecraft gameplay remains parked until these are satisfied in order.
 - Jev and d1 evaluated separately where provider access exists;
 - no quality regression hidden by token reduction.
 
-### Gate F — calibration + threshold proof
+### Gate F: calibration + threshold proof
 
 - d1 Noul/Choice behavior measured separately from Jev;
 - beta/abandon threshold justified by replay evidence;
 - consequence-aware gate policy recorded;
 - high-confidence error cases retained.
 
-### Gate G — operational proof
+### Gate G: operational proof
 
 - timeout/abort/stale/provider errors fail safely;
 - no silent fallback;
 - usage/provenance complete;
 - no generation churn on provider outage.
 
-### Gate H — bounded live composition proof
+### Gate H: bounded live composition proof
 
 Only after A-G pass, run the smallest live source-bound sample that can falsify the new decision interface. Inspect **calls per semantic commitment, tokens per call, stale/requery causes, and verified semantic progress** before returning to ordinary portal progression.
 

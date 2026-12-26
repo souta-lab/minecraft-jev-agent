@@ -1,4 +1,4 @@
-# Jev benchmark — latency, cost and call-rate limits
+# Jev benchmark: latency, cost and call-rate limits
 
 End-to-end benchmark of `typesafe-ai/jev` through the **Vercel AI Gateway**,
 using the same call path the agent uses:
@@ -10,7 +10,7 @@ ai@7.0.105  →  import { experimental_evaluate as evaluate } from 'ai'
 
 * Date: 2026-09-17
 * Gateway key: `/home/s0u7a/.config/kimaki-secrets/vercel-ai-gateway.key`
-  (read at runtime; only a `length=60 prefix=vck_...` check is ever printed —
+  (read at runtime; only a `length=60 prefix=vck_...` check is ever printed -
   the key is **not** in this file, the JSONL, or the logs).
 * Pricing (from `GET /v1/models`): input `$0.000000042`/token = **$0.042 / 1M**,
   output `$0` (not billed). The task's `$0.04 / 1M` is used in the tables.
@@ -20,7 +20,7 @@ ai@7.0.105  →  import { experimental_evaluate as evaluate } from 'ai'
 
 ## 1. Headline: the gateway rate-limits this key hard
 
-The key is on the AI Gateway **free tier**, and that — not latency — is the
+The key is on the AI Gateway **free tier**, and that, not latency, is the
 binding constraint on how often the bot can call Jev.
 
 * Measured quota: **4 successful requests per ~300 s rolling window.**
@@ -83,7 +83,7 @@ Latency in **ms**; `meanInTok` = mean `result.usage.inputTokens`; cost uses inpu
 | `s4k` (~4.6 k tok) | 10 | 10 | 571 | 1025 | 1104 | 1182 | 659 | 4609 | $0.001844 |
 | `s8k` (~8.0 k tok) | 10 | 10 | 718 | 820 | 825 | 830 | 672 | 8027 | $0.003211 |
 | `burst` (5 in flight) | 10 | 10 | 546 | 646 | 658 | 671 | 567 | 1166 | $0.000467 |
-| **all calls** | **61** | **61** | — | — | — | **1182** | — | — | **$0.007035** |
+| **all calls** | **61** | **61** | - |, | - | **1182** | - |, | **$0.007035** |
 
 Notes:
 
@@ -115,7 +115,7 @@ caps *throughput*.
 ## 4. Conclusion
 
 **Safe call rate for the bot: ~1 Jev call per 75 s sustained (4 per 5-minute
-window) on this free-tier key.** That is ~0.013 Hz — the README's proposed
+window) on this free-tier key.** That is ~0.013 Hz, the README's proposed
 `100–500 ms` / `2–10 Hz` policy interval is *not* achievable here; it needs paid
 credits. The constraint is purely the gateway quota, not Jev: at rest Jev answers
 in 0.45–0.72 s (p50) and 0.66–1.10 s (p95), so a single sequential call would fit
@@ -160,10 +160,10 @@ Flags: `--calls N`, `--bucket <name>[,<name>...]`, `--out <file>`, `--append`,
 
 ## 6. Artifacts
 
-* `bench.mjs` — benchmark runner (flags above).
-* `data/bench.jsonl` — **61 records**, one per call:
+* `bench.mjs`: benchmark runner (flags above).
+* `data/bench.jsonl`: **61 records**, one per call:
   `{bucket, i, coldStart, questions, inputTokens, outputTokens, ms, ok, error?, …}`
   (plus `at, statePreset, concurrency, group, attempts, rateLimited, rateLimitWaits,
   rounding, confidence, resolvedProvider, modelAttempts`). No key material.
-* `data/bench.summary.json` — machine-readable per-bucket percentiles.
-* `logs/bench.log` — run log including pacer/429 waits and progress every 10 calls.
+* `data/bench.summary.json`: machine-readable per-bucket percentiles.
+* `logs/bench.log`: run log including pacer/429 waits and progress every 10 calls.

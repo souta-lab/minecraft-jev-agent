@@ -1,6 +1,6 @@
 # V4.1.2 Kernel commands, events, and replay
 
-> **PERMANENT ARCHITECTURE LOCK:** V4.1.2 is permanently locked (`AGENTS.md` PERMANENT ARCHITECTURE LOCK; checkpoint `092a5b38`). New commands/events are allowed only when authority ownership stays unchanged — never as steps toward a successor architecture.
+> **PERMANENT ARCHITECTURE LOCK:** V4.1.2 is permanently locked (`AGENTS.md` PERMANENT ARCHITECTURE LOCK; checkpoint `092a5b38`). New commands/events are allowed only when authority ownership stays unchanged, never as steps toward a successor architecture.
 
 ## Authority rule
 
