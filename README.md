@@ -3,12 +3,12 @@
 
 
 An embodied Minecraft Java agent. A sparse **LLM planner** synthesizes *what* to do; a **Typed
-Decision Plane** (a System One / typed decision model — TypeSafe Jev or Liquid d1, selected by an
+Decision Plane** (a System One / typed decision model: TypeSafe Jev or Liquid d1, selected by an
 explicit profile) decides *which* grounded transition to take; a **Kernel** owns lifecycle, leases,
 effects, trusted facts and SUCCESS; **Mineflayer** is the motor/reflex layer behind the runtime
 adapter. The layers are separated by how far ahead they reason, not by a fixed tick rate.
 
-There is **no Mineflayer fork** — stock `mineflayer@4.39.0` plus a single, reversible local
+There is **no Mineflayer fork**: stock `mineflayer@4.39.0` plus a single, reversible local
 movement patch under `packages/jev-agent/patches/`.
 
 ## Architecture in one screen
@@ -41,7 +41,7 @@ Fixed ownership:
 | **Viability Runtime** | suspend / stabilize / revalidate / resume without silently replacing mission intent |
 | **Runtime Adapter / ActuationPort** | sole production mutation boundary |
 | **VERIFY** | sole SUCCESS authority; trusted truth is TRUE / FALSE / UNKNOWN |
-| **HOST** | connection, generation lifecycle, durable state, evidence — not gameplay policy |
+| **HOST** | connection, generation lifecycle, durable state, evidence (not gameplay policy) |
 
 Terminology note: `Jev` in existing V4.1.2 identifiers (`jev-agent`, `Jev frame`, `selectedBy=jev`)
 is a historical component name. The architectural role is the **Typed Decision Plane**; the
@@ -56,12 +56,12 @@ Reach runtime onto VTR authority is gated separately; read
 ## Status
 
 Milestone predicates are machine-readable in `MILESTONE-CONTRACT.json`; the ladder is described in
-`docs/status/MILESTONES.md`. Current *derived* runtime state is never hand-written — use
+`docs/status/MILESTONES.md`. Current *derived* runtime state is never hand-written; use
 `bun run current-status` (writes `docs/status/CURRENT-STATUS.md` with `--write`).
 
 | Milestone | Meaning | State |
 | --- | --- | --- |
-| **M0** | closed loop: grounded MOVE → arrival → grounded MINE → verified drop/inventory | PASS — historical evidence under `packages/jev-agent/logs/m0-final/` |
+| **M0** | closed loop: grounded MOVE → arrival → grounded MINE → verified drop/inventory | PASS: historical evidence under `packages/jev-agent/logs/m0-final/` |
 | **M1** | Jev-only plan with `llm.called == false` (logs → table → wooden pickaxe → cobblestone) | historical PASS |
 | **M2** | diamond ×3 → diamond pickaxe → flint_and_steel → obsidian ×10 → build/light/verify a Nether gate | **gate implemented** (`tools/m2-gate.mjs --run <runId>`), plus an offline end-to-end rehearsal of all 8 links (`M2-CHAIN-REHEARSAL.md`). An earlier campaign had a lit, transferring gate (operator decision 2026-09-21); that is *not* a run-scoped PASS for the current campaign |
 | **M3** | Nether reached **and** `ender_eye >= 12` in the same run (`tools/m3-gate.mjs --run <runId>`) | not achieved |
@@ -84,7 +84,7 @@ inherited world state, or body motion into a PASS. Missing or unbound evidence i
 
 ## Requirements
 
-- **Bun ≥ 1.4.2** — the only supported runtime here (`bun install`, `bun run`, `bun test`,
+- **Bun ≥ 1.4.2**: the only supported runtime here (`bun install`, `bun run`, `bun test`,
   `bun <file>`, `Bun.build`). Do not substitute another package manager, runtime or bundler, and do
   not create alternate lockfiles.
 - A local **Minecraft Java 1.21.11** server in **offline mode** on `127.0.0.1:25565` for live runs
@@ -126,10 +126,10 @@ clone is not surprised, not to excuse them:
 | `packages/jev-agent/test-food-route.mts` | slow fixture; fails within the repository battery |
 | `bun run issue-state:check` | 9 rows in `ISSUE-STATE.json` describe a governance regime that the 2026-09-27 bulk closure ended: `#11`, `#308`, `#365`, `#366`, `#416`, `#421`, `#436` are closed while their machine-readable `compliance` is `unknown`, and `#401`/`#415` name absorbers (`#366`/`#11`) that are themselves closed. `#437`, `#439` and `#440` were reopened on 2026-10-12 because their own threads record unmet acceptance; the rest need the same decision and are left red rather than written to `pass`, because that would be false evidence |
 
-Everything else — the `bun-tests` repository battery (187/188), the M2 chain rehearsal
+Everything else, including the `bun-tests` repository battery (187/188), the M2 chain rehearsal
 (`tools/m2-chain-execution.mjs` drives 8/8 links, fixture 12/12), the buddy-driver package suite
 (82/82), `bun run typecheck`, `movement-patch:check`, `contract-docs-check` (5/5), `lane-guard`
-(NO_DUPLICATES) and `frontier:check` (exit 0) — is green on this commit. GitHub Actions executes
+(NO_DUPLICATES) and `frontier:check` (exit 0), is green on this commit. GitHub Actions executes
 now that the repository is public, and its `core-deterministic`, `system2-harness`,
 `authority-contract` and `jev-harness` jobs pass. The `convergence` job stops at
 `issue-state:check` for the reason above; it also reports an explicit skip for
@@ -152,7 +152,7 @@ Execution modes and model configuration (all optional; production defaults are m
 ```bash
 BUDDY_PLANNER=llm            # default: model-authored planning (also auto/jev/on/model)
 BUDDY_PLANNER=deterministic  # explicit baseline only (also off/fallback/none)
-BUDDY_POLICY=fallback        # deterministic semantic policy — baseline/A-B only, not acceptance evidence
+BUDDY_POLICY=fallback        # deterministic semantic policy: baseline/A-B only, not acceptance evidence
 BUDDY_SYSTEM2=on             # explicit opt-in for sparse System2 repair (also off; legacy `mercury` spelling)
 BUDDY_DECISION_PROFILE=...   # Typed Decision Plane profile (default: liquid-direct-d1-free)
 ```
@@ -222,7 +222,7 @@ Durable documentation lives under `docs/` (area map: `docs/README.md`).
 
 Precedence when documents disagree: **live server/world truth and current source** first, then the
 V4.1.2 contracts, then `AGENTS.md`, then tests/evidence, then history and issues. A stale document is
-repaired or marked historical — never used to bend runtime truth.
+repaired or marked historical, never used to bend runtime truth.
 
 ## Contributing
 
@@ -231,7 +231,7 @@ Small, causal, verifiable changes are the norm here:
 1. start from an exact `origin/main` commit;
 2. reproduce the failure with the smallest deterministic fixture you can (prefer extending an
    existing one over inventing a new framework);
-3. make one causal change, and state which general capability class it fixes — not which seed or
+3. make one causal change, and state which general capability class it fixes, not which seed or
    incident it unblocks;
 4. prove it: focused fixture, then `bun run typecheck` and the relevant package suite;
 5. land it with the evidence in the commit message, and re-run the gate that owns the behaviour.
@@ -248,4 +248,4 @@ logged.
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE).
